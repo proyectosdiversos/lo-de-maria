@@ -1,0 +1,9 @@
+id: 172
+nombre: "Anturio"
+nombre_cientifico: "Anthurium andraeanum"
+categoria: "interior"
+descripcion: "Planta tropical de hojas verdes y espatas coloridas de larga duración."
+cuidados: "Luz indirecta brillante; humedad ambiental y sustrato aireado."
+precio: 35000
+destacado: false
+foto: "https://commons.wikimedia.org/wiki/Special:FilePath/Anthurium%20andraeanum?width=900"
