@@ -121,7 +121,85 @@ footer{background:var(--verde);color:#a8c4b3;padding:3.5rem 6% 2rem}
 .whatsapp-float:hover{transform:scale(1.1)}
 .loading{text-align:center;padding:3rem;color:var(--verde-c);font-style:italic}
 @media(max-width:900px){.hero{grid-template-columns:1fr}.hero-right{height:48vh}.cats{grid-template-columns:1fr 1fr}.steps,.mapa,.galeria{grid-template-columns:1fr}.galeria figure{height:240px}nav{display:none}.grid{grid-template-columns:1fr 1fr}.card-img{height:200px}}
-.about{display:grid;grid-template-columns:1.25fr .75fr;background:#f5f1e8;padding:6rem 8%;gap:5rem;align-items:center}.about-copy h2{font-size:clamp(2.2rem,4vw,3.7rem);color:var(--verde);font-weight:300;max-width:13ch;margin:0 0 1.5rem}.about-copy>p:not(.eyebrow){max-width:62ch;color:#557563;margin:.8rem 0;font-size:1rem}.about-note{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem}.about-note span{font-size:.66rem;letter-spacing:.15em;color:var(--verde);border-bottom:1px solid #a8b9a8;padding-bottom:.45rem}.about-side{background:var(--verde);color:var(--crema);padding:3rem;min-height:300px;display:flex;flex-direction:column;justify-content:center}.about-mark{font-family:var(--serif);font-size:5rem;line-height:.8;color:#a8d4b8}.about-side h3{font-size:2rem;line-height:1.15;margin:1rem 0}.about-side p{color:#a8c4b3;font-size:.85rem}.mapa-card{background:linear-gradient(135deg,#dce6d6,#a7c0a6);display:grid;place-items:center;padding:3rem;text-align:center}.mapa-card div{max-width:320px;color:var(--verde)}.mapa-card span{display:block;letter-spacing:.28em;font-size:.7rem;margin-bottom:1rem}.mapa-card strong{display:block;font:400 2.5rem/1.05 var(--serif)}.mapa-card p{margin-top:1rem;color:#365d45;font-size:.9rem}@media(max-width:900px){.about{grid-template-columns:1fr;padding:4rem 7%;gap:2rem}.about-side{min-height:230px}.mapa-card{min-height:280px}}</style></head><body>
+.about{display:grid;grid-template-columns:1.25fr .75fr;background:#f5f1e8;padding:6rem 8%;gap:5rem;align-items:center}.about-copy h2{font-size:clamp(2.2rem,4vw,3.7rem);color:var(--verde);font-weight:300;max-width:13ch;margin:0 0 1.5rem}.about-copy>p:not(.eyebrow){max-width:62ch;color:#557563;margin:.8rem 0;font-size:1rem}.about-note{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem}.about-note span{font-size:.66rem;letter-spacing:.15em;color:var(--verde);border-bottom:1px solid #a8b9a8;padding-bottom:.45rem}.about-side{background:var(--verde);color:var(--crema);padding:3rem;min-height:300px;display:flex;flex-direction:column;justify-content:center}.about-mark{font-family:var(--serif);font-size:5rem;line-height:.8;color:#a8d4b8}.about-side h3{font-size:2rem;line-height:1.15;margin:1rem 0}.about-side p{color:#a8c4b3;font-size:.85rem}.mapa-card{background:linear-gradient(135deg,#dce6d6,#a7c0a6);display:grid;place-items:center;padding:3rem;text-align:center}.mapa-card div{max-width:320px;color:var(--verde)}.mapa-card span{display:block;letter-spacing:.28em;font-size:.7rem;margin-bottom:1rem}.mapa-card strong{display:block;font:400 2.5rem/1.05 var(--serif)}.mapa-card p{margin-top:1rem;color:#365d45;font-size:.9rem}@media(max-width:900px){.about{grid-template-columns:1fr;padding:4rem 7%;gap:2rem}.about-side{min-height:230px}.mapa-card{min-height:280px}}
+/* Ajustes responsive: catálogo y navegación móvil */
+@media (max-width: 640px) {
+  html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
+  header { padding: .75rem 4%; gap: .5rem; }
+  .brand { gap: .5rem; min-width: 0; }
+  .logo { width: 42px; height: 42px; border-radius: 14px; }
+  .logo svg { width: 30px; height: 30px; }
+  .brand-name { font-size: 1.2rem; white-space: nowrap; }
+  .brand-sub { font-size: .48rem; letter-spacing: .16em; white-space: nowrap; }
+  .cart { padding: .42rem .75rem; font-size: .78rem; gap: .4rem; flex: none; }
+  .cart span { width: 18px; height: 18px; }
+  .top { font-size: .56rem; letter-spacing: .16em; padding: .55rem .5rem; }
+  .hero { grid-template-columns: minmax(0,1fr); min-height: 0; }
+  .hero-left { padding: 3.2rem 7%; }
+  .hero h1 { font-size: clamp(2.35rem, 10vw, 3.2rem); }
+  .hero p { font-size: .94rem; }
+  .hero-right { height: 38vh; min-height: 230px; max-height: 340px; }
+  .hero-tag { right: 1rem; bottom: 1rem; }
+  .cats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .cat { padding: 1.35rem 1rem; }
+  .cat h3 { font-size: 1.08rem; }
+  .cat p { font-size: .73rem; }
+  .steps { grid-template-columns: minmax(0,1fr); gap: 2rem; padding: 3.5rem 7%; }
+  .step-num { font-size: 2.2rem; margin-bottom: .5rem; }
+  .step h3 { font-size: 1.45rem; }
+  .about { padding: 3.5rem 7%; gap: 1.5rem; }
+  .about-side { padding: 2rem; min-height: 210px; }
+  .about-mark { font-size: 3.7rem; }
+  .galeria { grid-template-columns: minmax(0,1fr); }
+  .galeria figure { height: 220px; }
+  .mapa { grid-template-columns: minmax(0,1fr); }
+  .mapa-info { padding: 3.5rem 7%; }
+  .mapa-embed { min-height: 230px; }
+  .mapa-card { min-height: 230px; padding: 2rem; }
+  .catalogo { padding: 3.5rem 4%; }
+  .cat-head { gap: .8rem; margin-bottom: 1.5rem; }
+  .cat-head h2 { font-size: clamp(1.8rem, 8vw, 2.5rem); }
+  .cat-head p { font-size: .86rem; }
+  .tools { grid-template-columns: minmax(0,1fr); gap: .65rem; }
+  .search, .sort { width: 100%; min-width: 0; padding: .85rem 1rem; }
+  .filtros { gap: .45rem; margin-bottom: 1.4rem; }
+  .filtro { padding: .48rem .8rem; font-size: .75rem; }
+  .count { margin-bottom: 1rem; }
+  .grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; width: 100%; }
+  .card { min-width: 0; border-radius: 11px; }
+  .card-img { height: auto; aspect-ratio: 4 / 5; min-height: 0; }
+  .card-tag { top: .5rem; left: .5rem; padding: .25rem .48rem; font-size: .49rem; letter-spacing: .08em; }
+  .card-destacado { top: .5rem; right: .5rem; padding: .22rem .42rem; font-size: .47rem; letter-spacing: .06em; }
+  .card-body { padding: .75rem; }
+  .card-body h3 { font-size: 1rem; line-height: 1.15; overflow-wrap: anywhere; }
+  .card-body .sci { font-size: .72rem; line-height: 1.25; }
+  .card-body .desc { font-size: .73rem; line-height: 1.4; margin: .45rem 0 .7rem; min-height: 0; }
+  .card-foot { padding-top: .65rem; }
+  .price { font-size: 1rem; }
+  .buy-row { display: flex; flex-direction: column; align-items: stretch; gap: .5rem; margin-top: .7rem; }
+  .qty-picker { align-self: center; }
+  .qty-picker button { width: 34px; height: 32px; }
+  .add { width: 100%; padding: .55rem .35rem; font-size: .72rem; white-space: normal; line-height: 1.25; }
+  .drawer { width: min(400px, 94vw); max-width: 94vw; }
+  .drawer-head, .drawer-foot { padding: 1rem; }
+  .drawer-items { padding: .7rem 1rem; }
+  .item { gap: .5rem; font-size: .8rem; }
+  .item-actions { gap: .3rem; }
+  .whatsapp-float { width: 50px; height: 50px; right: 1rem; bottom: 1rem; font-size: 1.6rem; }
+  footer { padding: 2.7rem 7% 1.5rem; }
+  .foot-top { gap: 1.5rem; margin-bottom: 1.5rem; padding-bottom: 1.5rem; }
+}
+@media (max-width: 380px) {
+  .grid { grid-template-columns: minmax(0,1fr); gap: 1rem; }
+  .card-img { aspect-ratio: 16 / 10; }
+  .card-body { padding: 1rem; }
+  .card-body h3 { font-size: 1.15rem; }
+  .card-body .desc { font-size: .82rem; }
+  .buy-row { flex-direction: row; align-items: center; }
+  .add { width: auto; flex: 1; }
+}
+
+</style></head><body>
 
 <div class="top">VIVERO EN ESCOBAR · PLANTAS PARA CADA ESPACIO</div>
 <header>
