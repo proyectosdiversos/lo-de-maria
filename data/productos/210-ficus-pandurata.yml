@@ -1,0 +1,8 @@
+id: 210
+nombre: "Ficus pandurata"
+nombre_cientifico: "Ficus lyrata"
+categoria: "interior"
+descripcion: "Ficus de hojas grandes y brillantes, protagonista de ambientes luminosos."
+cuidados: "Luz abundante indirecta; riego moderado y sin cambios bruscos."
+precio:
+destacado: false
