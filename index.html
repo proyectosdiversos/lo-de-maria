@@ -283,7 +283,7 @@ function parseYAML(text){
       }
     }
   }
-  if(currentKey)obj[currentKey]=currentVal.trim();
+  if(currentKey)obj[currentKey]=clean(currentVal);
   if(obj.id)obj.id=parseInt(obj.id);
   if(obj.precio)obj.precio=parseInt(obj.precio);
   if(obj.destacado)obj.destacado=obj.destacado==='true';
