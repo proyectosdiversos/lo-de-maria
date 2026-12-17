@@ -1,0 +1,8 @@
+id: 148
+nombre: "Ficus lira"
+nombre_cientifico: "Ficus lyrata"
+categoria: "arboles"
+descripcion: "Ficus de hojas grandes con forma de lira, muy apreciado como ejemplar decorativo. Se cultiva principalmente en interiores luminosos y espacios protegidos."
+cuidados: "Mucha luz indirecta; evitar cambios bruscos y frío. Regar cuando se seque la parte superior del sustrato, sin encharcar."
+precio:
+destacado: false
