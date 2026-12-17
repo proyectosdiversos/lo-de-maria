@@ -4,5 +4,5 @@ nombre_cientifico: "Turba vegetal"
 categoria: "tierra"
 descripcion: "Componente orgánico para preparar mezclas de cultivo y mejorar la retención de humedad."
 cuidados: "Mezclar con otros componentes según la especie; no usar sola para todas las plantas."
-precio:
+precio: 11000
 destacado: false
