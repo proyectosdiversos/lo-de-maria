@@ -1,0 +1,8 @@
+id: 221
+nombre: "Tierra negra abonada"
+nombre_cientifico: "Mezcla de suelo vegetal"
+categoria: "tierra"
+descripcion: "Tierra preparada para canteros, nivelación y plantaciones generales. Consultar presentación y composición."
+cuidados: "Usar según necesidad; mejorar el drenaje cuando corresponda."
+precio:
+destacado: false
