@@ -1,0 +1,8 @@
+id: 248
+nombre: "Maceta autorregante"
+nombre_cientifico: "Plástico"
+categoria: "macetas"
+descripcion: "Maceta con reserva de agua para facilitar el riego de plantas de interior y balcón."
+cuidados: "Seguir el nivel de llenado indicado y evitar mantener el sustrato saturado."
+precio:
+destacado: false
