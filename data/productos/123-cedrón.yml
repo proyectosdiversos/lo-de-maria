@@ -1,0 +1,8 @@
+id: 123
+nombre: "Cedrón"
+nombre_cientifico: "Aloysia citrodora"
+categoria: "exterior"
+descripcion: "Arbusto aromático de hojas cítricas, muy apreciado para infusiones y jardines perfumados."
+cuidados: "Sol; riego moderado; proteger de heladas fuertes."
+precio:
+destacado: false
