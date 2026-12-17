@@ -1,0 +1,8 @@
+id: 200
+nombre: "Camelia"
+nombre_cientifico: "Camellia japonica"
+categoria: "exterior"
+descripcion: "Arbusto perenne de flores elegantes, adecuado para jardines protegidos."
+cuidados: "Semisombra; suelo ácido y rico en materia orgánica; riego regular."
+precio:
+destacado: false
