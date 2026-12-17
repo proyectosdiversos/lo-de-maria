@@ -1,0 +1,8 @@
+id: 114
+nombre: "Malva del bosque"
+nombre_cientifico: "Pavonia sepium"
+categoria: "exterior"
+descripcion: "Arbusto nativo de flores delicadas, apropiado para cercos vivos y sectores de media sombra."
+cuidados: "Media sombra o sol suave; riego normal."
+precio:
+destacado: false
