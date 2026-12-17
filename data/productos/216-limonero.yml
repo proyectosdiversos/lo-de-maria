@@ -1,0 +1,8 @@
+id: 216
+nombre: "Limonero"
+nombre_cientifico: "Citrus limon"
+categoria: "arboles"
+descripcion: "Árbol cítrico muy elegido para patios y jardines, también cultivable en macetón."
+cuidados: "Sol pleno; suelo drenado; riego regular sin anegar."
+precio:
+destacado: false
