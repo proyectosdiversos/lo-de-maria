@@ -308,7 +308,7 @@ async function resolverFotoAlternativa(id){
   if(!actual||actual.dataset.resolviendo==="1"||actual.dataset.resuelto==="1")return;
   actual.dataset.resolviendo="1";
   if(!fotosPendientes[id])fotosPendientes[id]=(async()=>{
-    const extra=p.categoria==="semillas"?" seeds":p.categoria==="macetas"?" flower pot":" plant";
+    const extra=p.categoria==="semillas"?" seeds":p.categoria==="macetas"?" flower pot":p.categoria==="tierra"?" soil compost potting mix":" plant";
     const term=(p.nombre_cientifico||p.nombre)+extra;
     const url="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch="+encodeURIComponent("filetype:bitmap "+term)+"&gsrnamespace=6&gsrlimit=5&prop=imageinfo&iiprop=url&iiurlwidth=900&format=json&origin=*";
     const res=await fetch(url);if(!res.ok)throw new Error("Commons");const data=await res.json();
