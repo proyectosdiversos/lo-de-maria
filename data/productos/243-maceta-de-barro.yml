@@ -1,0 +1,8 @@
+id: 243
+nombre: "Maceta de barro"
+nombre_cientifico: "Terracota"
+categoria: "macetas"
+descripcion: "Maceta clásica de material poroso, adecuada para plantas que prefieren sustrato aireado."
+cuidados: "Proteger de golpes y comprobar el drenaje."
+precio:
+destacado: false
