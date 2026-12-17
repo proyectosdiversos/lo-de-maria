@@ -1,0 +1,8 @@
+id: 129
+nombre: "Celosía"
+nombre_cientifico: "Celosia argentea"
+categoria: "exterior"
+descripcion: "Planta anual de inflorescencias aterciopeladas y colores intensos, muy decorativa en verano."
+cuidados: "Sol pleno; riego regular y suelo drenado."
+precio:
+destacado: false
