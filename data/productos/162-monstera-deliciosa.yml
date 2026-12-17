@@ -1,0 +1,9 @@
+id: 162
+nombre: "Monstera deliciosa"
+nombre_cientifico: "Monstera deliciosa"
+categoria: "interior"
+descripcion: "Planta tropical de hojas grandes y recortadas, ideal para ambientes luminosos."
+cuidados: "Luz indirecta brillante; regar cuando se seque la capa superior del sustrato."
+precio: 28000
+destacado: false
+foto: "https://commons.wikimedia.org/wiki/Special:FilePath/Monstera%20deliciosa?width=900"
