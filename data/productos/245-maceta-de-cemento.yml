@@ -1,0 +1,8 @@
+id: 245
+nombre: "Maceta de cemento"
+nombre_cientifico: "Cemento"
+categoria: "macetas"
+descripcion: "Maceta firme y decorativa para patios, galerías y jardines. Diferentes tamaños según disponibilidad."
+cuidados: "Comprobar drenaje y utilizar protección en superficies delicadas."
+precio:
+destacado: false
