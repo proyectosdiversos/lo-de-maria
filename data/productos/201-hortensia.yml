@@ -1,0 +1,8 @@
+id: 201
+nombre: "Hortensia"
+nombre_cientifico: "Hydrangea macrophylla"
+categoria: "exterior"
+descripcion: "Arbusto de grandes inflorescencias, excelente para rincones frescos y luminosos."
+cuidados: "Semisombra; suelo húmedo y drenado; proteger del sol intenso."
+precio:
+destacado: false
