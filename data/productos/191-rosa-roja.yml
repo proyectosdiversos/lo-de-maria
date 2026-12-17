@@ -4,5 +4,5 @@ nombre_cientifico: "Rosa hybrida"
 categoria: "exterior"
 descripcion: "Rosal de flores rojas, clásico para jardines, canteros y flor de corte."
 cuidados: "Sol pleno; riego profundo en la base; poda de limpieza."
-precio:
+precio: 24000
 destacado: false
