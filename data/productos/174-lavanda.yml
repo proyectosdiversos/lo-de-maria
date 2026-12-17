@@ -1,0 +1,9 @@
+id: 174
+nombre: "Lavanda"
+nombre_cientifico: "Lavandula angustifolia"
+categoria: "exterior"
+descripcion: "Aromática de flores violetas, atractiva para polinizadores y resistente a la sequía."
+cuidados: "Sol pleno; suelo muy drenado y riego moderado."
+precio: 14000
+destacado: false
+foto: "https://commons.wikimedia.org/wiki/Special:FilePath/Lavandula%20angustifolia?width=900"
