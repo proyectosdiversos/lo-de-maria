@@ -1,0 +1,9 @@
+id: 185
+nombre: "Duranta"
+nombre_cientifico: "Duranta erecta"
+categoria: "exterior"
+descripcion: "Arbusto de crecimiento rápido con flores lilas y frutos ornamentales."
+cuidados: "Sol pleno; riego moderado y poda de formación."
+precio: 21000
+destacado: false
+foto: "https://commons.wikimedia.org/wiki/Special:FilePath/Duranta%20erecta?width=900"
