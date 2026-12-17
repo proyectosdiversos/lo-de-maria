@@ -250,7 +250,7 @@ async function cargarProductos(){
       files=files.concat(batch);
       if(batch.length<100)break;
     }
-    const ymlFiles=files.filter(f=>/\\.ya?ml$/i.test(f.name));
+    const ymlFiles=files.filter(f=>/\.ya?ml$/i.test(f.name));
     const productos=await Promise.all(ymlFiles.map(async file=>{
       const contentResp=await fetch(file.download_url);
       if(!contentResp.ok)throw new Error('No se pudo leer '+file.name);
