@@ -4,5 +4,5 @@ nombre_cientifico: "Mezcla mineral para suculentas"
 categoria: "tierra"
 descripcion: "Sustrato de drenaje rápido para cactus y plantas suculentas."
 cuidados: "Usar en macetas con buen drenaje y evitar el exceso de riego."
-precio:
+precio: 10000
 destacado: false
