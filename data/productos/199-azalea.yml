@@ -1,0 +1,8 @@
+id: 199
+nombre: "Azalea"
+nombre_cientifico: "Rhododendron indicum"
+categoria: "exterior"
+descripcion: "Arbusto florido de tonos variados, ideal para patios y sectores de semisombra."
+cuidados: "Luz filtrada; sustrato ácido; humedad constante sin encharcar."
+precio:
+destacado: false
