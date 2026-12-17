@@ -1,0 +1,8 @@
+id: 256
+nombre: "Fertilizante orgánico"
+nombre_cientifico: "Abono orgánico de composición variable"
+categoria: "tierra"
+descripcion: "Abono para complementar la nutrición de plantas y cultivos. Consultar presentación y composición."
+cuidados: "Aplicar según indicaciones del fabricante y necesidades de cada especie."
+precio:
+destacado: false
