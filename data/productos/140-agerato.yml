@@ -1,0 +1,8 @@
+id: 140
+nombre: "Agerato"
+nombre_cientifico: "Ageratum houstonianum"
+categoria: "exterior"
+descripcion: "Planta compacta con flores pequeñas agrupadas en tonos celestes, violetas o blancos."
+cuidados: "Sol suave o media sombra luminosa; riego regular."
+precio:
+destacado: false
