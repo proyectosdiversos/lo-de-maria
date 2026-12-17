@@ -1,0 +1,68 @@
+media:
+  - name: productos
+    label: Fotos de productos
+    input: img/productos
+    output: img/productos
+    extensions: [jpg, jpeg, png, webp]
+
+content:
+  - name: productos
+    label: Catálogo de productos
+    type: collection
+    path: data/productos
+    format: yaml
+    filename: '{id}-{nombre}.yml'
+    large: true
+    subfolders: false
+    create:
+      label: Agregar producto
+    view:
+      fields: [id, nombre, nombre_cientifico, categoria, precio, destacado]
+      primary: nombre
+      sort: [id, nombre, categoria, precio]
+      search: [nombre, nombre_cientifico, categoria, descripcion]
+      default:
+        sort: id
+        order: asc
+    fields:
+      - name: id
+        label: ID del producto
+        type: number
+        required: true
+      - name: nombre
+        label: Nombre común
+        type: string
+        required: true
+      - name: nombre_cientifico
+        label: Nombre científico
+        type: string
+      - name: categoria
+        label: Categoría
+        type: select
+        required: true
+        options:
+          values:
+            - { value: interior, label: Plantas de interior }
+            - { value: exterior, label: Plantas de exterior y flores }
+            - { value: arboles, label: Árboles }
+            - { value: semillas, label: Semillas }
+            - { value: macetas, label: Macetas }
+            - { value: tierra, label: Tierra y sustratos }
+      - name: descripcion
+        label: Descripción
+        type: text
+      - name: cuidados
+        label: Cuidados
+        type: text
+      - name: precio
+        label: Precio en pesos argentinos
+        type: number
+      - name: destacado
+        label: Mostrar como destacado
+        type: boolean
+      - name: foto
+        label: Fotografía
+        type: image
+        options:
+          path: ''
+          extensions: [jpg, jpeg, png, webp]
