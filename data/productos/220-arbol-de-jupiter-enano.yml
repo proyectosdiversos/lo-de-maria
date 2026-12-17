@@ -1,0 +1,8 @@
+id: 220
+nombre: "Árbol de Júpiter enano"
+nombre_cientifico: "Lagerstroemia indica"
+categoria: "arboles"
+descripcion: "Arbolito ornamental de floración estival, apto para patios y jardines pequeños."
+cuidados: "Sol pleno; suelo drenado; poda ligera al final del invierno."
+precio:
+destacado: false
