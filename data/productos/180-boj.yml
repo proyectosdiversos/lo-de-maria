@@ -1,0 +1,9 @@
+id: 180
+nombre: "Boj"
+nombre_cientifico: "Buxus sempervirens"
+categoria: "exterior"
+descripcion: "Arbusto perenne ideal para borduras, macetas y formas podadas."
+cuidados: "Sol o media sombra; riego regular sin encharcar."
+precio: 18000
+destacado: false
+foto: "https://commons.wikimedia.org/wiki/Special:FilePath/Buxus%20sempervirens?width=900"
