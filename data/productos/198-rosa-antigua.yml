@@ -1,0 +1,8 @@
+id: 198
+nombre: "Rosa antigua"
+nombre_cientifico: "Rosa gallica"
+categoria: "exterior"
+descripcion: "Tipo de rosal antiguo de flores ornamentales y aspecto clásico."
+cuidados: "Sol pleno o semisombra luminosa; suelo drenado y riego regular."
+precio:
+destacado: false
