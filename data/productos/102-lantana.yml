@@ -1,0 +1,8 @@
+id: 102
+nombre: "Lantana"
+nombre_cientifico: "Lantana camara"
+categoria: "exterior"
+descripcion: "Arbusto florido y resistente al calor. Sus flores cambian de tono y atraen mariposas."
+cuidados: "Sol pleno; riego moderado una vez establecida."
+precio:
+destacado: false
