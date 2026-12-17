@@ -251,11 +251,21 @@ async function cargarProductos(){
       if(batch.length<100)break;
     }
     const ymlFiles=files.filter(f=>/\.ya?ml$/i.test(f.name));
-    const productos=await Promise.all(ymlFiles.map(async file=>{
-      const contentResp=await fetch(file.download_url);
-      if(!contentResp.ok)throw new Error('No se pudo leer '+file.name);
-      return parseYAML(await contentResp.text());
-    }));
+    const productos=[];
+    // Leer en tandas y tolerar archivos individuales que fallen: una sola ficha
+    // dañada o una respuesta lenta no debe dejar vacío todo el catálogo.
+    for(let i=0;i<ymlFiles.length;i+=20){
+      const batch=await Promise.allSettled(ymlFiles.slice(i,i+20).map(async file=>{
+        const contentResp=await fetch(file.download_url);
+        if(!contentResp.ok)throw new Error('No se pudo leer '+file.name);
+        return parseYAML(await contentResp.text());
+      }));
+      for(const result of batch){
+        if(result.status==='fulfilled'&&result.value&&result.value.id)productos.push(result.value);
+        else console.warn('Se omitió una ficha que no pudo cargarse:',result.reason);
+      }
+    }
+    if(!productos.length)throw new Error('No se pudo cargar ninguna ficha del catálogo');
     // Precios orientativos de referencia (ARS); los precios cargados en cada ficha tienen prioridad.
     const preciosOrientativos={
       146:42000,147:38000,148:52000,149:36000,150:34000,151:42000,152:28000,153:45000,
