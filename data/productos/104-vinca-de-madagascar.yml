@@ -1,0 +1,8 @@
+id: 104
+nombre: "Vinca de Madagascar"
+nombre_cientifico: "Catharanthus roseus"
+categoria: "exterior"
+descripcion: "Planta muy florífera para épocas cálidas, con flores blancas, rosas o fucsias."
+cuidados: "Sol o media sombra luminosa; riego moderado."
+precio:
+destacado: false
