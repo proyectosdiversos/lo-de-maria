@@ -1,0 +1,8 @@
+id: 233
+nombre: "Semillas de zapallo"
+nombre_cientifico: "Cucurbita maxima"
+categoria: "semillas"
+descripcion: "Cultivo de huerta de desarrollo vigoroso y frutos de estación."
+cuidados: "Necesita espacio, sol directo y riego regular."
+precio:
+destacado: false
