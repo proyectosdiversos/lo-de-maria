@@ -1,0 +1,8 @@
+id: 230
+nombre: "Semillas de rúcula"
+nombre_cientifico: "Eruca vesicaria"
+categoria: "semillas"
+descripcion: "Hortaliza de hoja de crecimiento rápido para cosechas sucesivas."
+cuidados: "Sembrar directamente; prefiere sol suave y riego regular."
+precio:
+destacado: false
