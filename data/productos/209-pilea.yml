@@ -1,0 +1,8 @@
+id: 209
+nombre: "Pilea"
+nombre_cientifico: "Pilea peperomioides"
+categoria: "interior"
+descripcion: "Planta de hojas redondas y porte compacto, muy decorativa para interiores."
+cuidados: "Luz indirecta brillante; riego cuando se seque la capa superior."
+precio:
+destacado: false
