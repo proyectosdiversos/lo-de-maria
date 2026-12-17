@@ -1,0 +1,8 @@
+id: 150
+nombre: "Ficus panda"
+nombre_cientifico: "Ficus microcarpa 'Panda'"
+categoria: "arboles"
+descripcion: "Variedad compacta de ficus de hojas pequeñas y redondeadas, utilizada en macetas, patios luminosos y formación tipo bonsái."
+cuidados: "Luz abundante; resguardar de heladas. Riego moderado y sustrato drenante."
+precio:
+destacado: false
