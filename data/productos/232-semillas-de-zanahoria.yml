@@ -1,0 +1,8 @@
+id: 232
+nombre: "Semillas de zanahoria"
+nombre_cientifico: "Daucus carota"
+categoria: "semillas"
+descripcion: "Raíz comestible para siembra directa en suelo suelto y profundo."
+cuidados: "Evitar trasplantes; ralear para dejar espacio entre plantas."
+precio:
+destacado: false
