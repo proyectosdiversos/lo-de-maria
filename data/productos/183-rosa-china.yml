@@ -1,0 +1,9 @@
+id: 183
+nombre: "Rosa china"
+nombre_cientifico: "Hibiscus rosa-sinensis"
+categoria: "exterior"
+descripcion: "Arbusto de flores grandes y vistosas durante los meses cálidos."
+cuidados: "Sol pleno; riego frecuente en verano y protección ante heladas."
+precio: 24000
+destacado: false
+foto: "https://commons.wikimedia.org/wiki/Special:FilePath/Hibiscus%20rosa-sinensis?width=900"
