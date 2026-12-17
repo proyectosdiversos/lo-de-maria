@@ -1,0 +1,9 @@
+id: 170
+nombre: "Peperomia"
+nombre_cientifico: "Peperomia obtusifolia"
+categoria: "interior"
+descripcion: "Planta compacta de hojas carnosas y brillantes, ideal para mesas y estantes."
+cuidados: "Luz indirecta; riego moderado, dejar secar parcialmente el sustrato."
+precio: 15000
+destacado: false
+foto: "https://commons.wikimedia.org/wiki/Special:FilePath/Peperomia%20obtusifolia?width=900"
