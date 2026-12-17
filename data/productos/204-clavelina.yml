@@ -1,0 +1,8 @@
+id: 204
+nombre: "Clavelina"
+nombre_cientifico: "Dianthus chinensis"
+categoria: "exterior"
+descripcion: "Flor compacta y colorida para borduras, jardineras y macetas."
+cuidados: "Sol; suelo drenado; retirar flores marchitas."
+precio:
+destacado: false
