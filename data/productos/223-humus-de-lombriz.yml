@@ -1,0 +1,8 @@
+id: 223
+nombre: "Humus de lombriz"
+nombre_cientifico: "Vermicompost"
+categoria: "tierra"
+descripcion: "Abono orgánico suave para macetas, huertas y canteros."
+cuidados: "Mezclar con el sustrato o aplicar en superficie según cultivo."
+precio:
+destacado: false
