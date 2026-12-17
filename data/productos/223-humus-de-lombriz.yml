@@ -4,5 +4,5 @@ nombre_cientifico: "Vermicompost"
 categoria: "tierra"
 descripcion: "Abono orgánico suave para macetas, huertas y canteros."
 cuidados: "Mezclar con el sustrato o aplicar en superficie según cultivo."
-precio:
+precio: 12000
 destacado: false
