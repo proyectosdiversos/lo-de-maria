@@ -42,7 +42,7 @@ nav a:hover::after{width:100%}
 .hero-tag{position:absolute;bottom:2rem;right:2rem;color:#fff;text-align:right;text-shadow:0 2px 12px rgba(0,0,0,.6)}
 .hero-tag small{font-size:.62rem;letter-spacing:.3em;display:block}
 .hero-tag strong{font-family:var(--serif);font-size:1.25rem;font-style:italic}
-.cats{display:grid;grid-template-columns:repeat(5,1fr);background:var(--arena)}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));background:var(--arena)}
 .cat{padding:2.3rem 1.8rem;border-right:1px solid rgba(15,46,32,.08);cursor:pointer;transition:.3s}
 .cat:last-child{border:none}
 .cat:hover{background:var(--crema)}
@@ -126,7 +126,7 @@ footer{background:var(--verde);color:#a8c4b3;padding:3.5rem 6% 2rem}
 <div class="top">VIVERO EN ESCOBAR · PLANTAS PARA CADA ESPACIO</div>
 <header>
   <div class="brand"><div class="logo" aria-label="Isotipo botánico Lo de María"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M24 37V20" stroke="#24543A" stroke-width="2.1" stroke-linecap="round"/><path d="M24 25C14 25 9 19 10 10c9-1 16 4 14 15Z" fill="#8FAF87" stroke="#24543A" stroke-width="1.5" stroke-linejoin="round"/><path d="M24 21C24 12 30 7 39 8c1 9-5 15-15 16" fill="#C4D5AE" stroke="#24543A" stroke-width="1.5" stroke-linejoin="round"/><path d="M17 39h14" stroke="#24543A" stroke-width="2" stroke-linecap="round"/><path d="M19 17l5 8M34 14l-10 9" stroke="#24543A" stroke-width="1.2" stroke-linecap="round"/></svg></div><div><span class="brand-name">Lo de María</span><span class="brand-sub">VIVERO · PLANTAS · ÁRBOLES</span></div></div>
-  <nav><a href="#catalogo">Catálogo</a><a href="#vivero">El vivero</a><a href="#mapa">Cómo llegar</a><a href="#contacto">Contacto</a></nav>
+  <nav><a href="#catalogo">Catálogo</a><a href="#vivero">El vivero</a><a href="#como-comprar">Cómo comprar</a><a href="#mapa">Cómo llegar</a><a href="#contacto">Contacto</a></nav>
   <button class="cart" onclick="openD()">Bolsa <span id="c">0</span></button>
 </header>
 
@@ -150,13 +150,16 @@ footer{background:var(--verde);color:#a8c4b3;padding:3.5rem 6% 2rem}
   <div class="cat" onclick="go('arboles')"><div class="cat-num">03</div><h3>Árboles</h3><p>Sombra para el futuro</p></div>
   <div class="cat" onclick="go('semillas')"><div class="cat-num">04</div><h3>Semillas</h3><p>Todo empieza pequeño</p></div>
   <div class="cat" onclick="go('macetas')"><div class="cat-num">05</div><h3>Macetas</h3><p>Lo que tu planta necesita</p></div>
+  <div class="cat" onclick="go('tierra')"><div class="cat-num">06</div><h3>Tierra y sustratos</h3><p>La base para que crezcan</p></div>
 </section>
 
-<section class="steps" id="vivero">
+<section class="steps" id="como-comprar">
   <div class="step"><div class="step-num">01</div><h3>Elegí</h3><p>Armá tu bolsa con las plantas que te gusten, sin apuro. Te asesoramos por WhatsApp.</p></div>
   <div class="step"><div class="step-num">02</div><h3>Pagá</h3><p>Con Mercado Pago o por transferencia, como te quede más cómodo. Sin costos ocultos.</p></div>
   <div class="step"><div class="step-num">03</div><h3>Retirá</h3><p>Pasá por el vivero en Escobar y te entregamos tus plantas listas para llevar.</p></div>
 </section>
+
+<section class="catalogo" id="vivero" style="background:var(--arena)"><div class="cat-head"><div><p class="eyebrow">Lo de María</p><h2>Un vivero para hacer crecer tus ideas.</h2></div><p>Plantas de interior y exterior, árboles, flores, semillas, macetas y sustratos. Consultá disponibilidad antes de venir.</p></div></section>
 
 <section class="galeria">
   <figure>
@@ -266,6 +269,7 @@ async function cargarProductos(){
       }
     }
     if(!productos.length)throw new Error('No se pudo cargar ninguna ficha del catálogo');
+    productos.forEach(p=>{p.categoria=String(p.categoria||"").trim().toLowerCase();});
     // Precios orientativos de referencia (ARS); los precios cargados en cada ficha tienen prioridad.
     const preciosOrientativos={
       146:42000,147:38000,148:52000,149:36000,150:34000,151:42000,152:28000,153:45000,
@@ -290,39 +294,22 @@ async function cargarProductos(){
 
 function parseYAML(text){
   const obj={};
-  const lines=text.split('\n');
-  let currentKey='';
-  let currentVal='';
-  const clean=v=>v.trim().replace(/^\"(.*)\"$/,'$1');
-  let inMultiline=false;
-  for(let line of lines){
-    if(inMultiline){
-      if(line.startsWith('  ')||line.startsWith('\t')){
-        currentVal+='\n'+line.trim();
-      }else{
-        obj[currentKey]=clean(currentVal);
-        inMultiline=false;
-      }
-      continue;
-    }
-    const match=line.match(/^(\w[\w\s]*):\s*(.*)$/);
-    if(match){
-      if(currentKey)obj[currentKey]=clean(currentVal);
-      currentKey=match[1].trim();
-      currentVal=match[2].trim();
-      if(currentVal==='|'){
-        inMultiline=true;
-        currentVal='';
-      }
-    }
+  const lines=text.replace(/\r/g,"").split("\n");
+  let key=null,value="",multiline=false;
+  const clean=v=>{v=String(v??"").trim();if((v.startsWith(String.fromCharCode(34))&&v.endsWith(String.fromCharCode(34)))||(v.startsWith(String.fromCharCode(39))&&v.endsWith(String.fromCharCode(39))))v=v.slice(1,-1);return v;};
+  const save=()=>{if(key!==null)obj[key]=multiline?value.replace(/^\n/,""):clean(value);};
+  for(const line of lines){
+    if(multiline && (/^\s/.test(line)||line.trim()==="")){value+="\n"+line.replace(/^\s{2}/,"");continue;}
+    const match=line.match(/^([A-Za-z_][A-Za-z0-9_-]*):\s*(.*)$/);
+    if(match){save();key=match[1];value=match[2];multiline=value==="|";if(multiline)value="";}
   }
-  if(currentKey)obj[currentKey]=clean(currentVal);
-  if(obj.id)obj.id=parseInt(obj.id);
-  if(obj.precio)obj.precio=parseInt(obj.precio);
-  if(obj.destacado)obj.destacado=obj.destacado==='true';
+  save();
+  if(obj.id!==undefined)obj.id=parseInt(obj.id,10);
+  if(obj.precio!==undefined)obj.precio=obj.precio===""?0:(parseInt(obj.precio,10)||0);
+  if(obj.destacado!==undefined)obj.destacado=String(obj.destacado).toLowerCase()==="true";
+  if(obj.categoria!==undefined)obj.categoria=String(obj.categoria).trim().toLowerCase();
   return obj;
 }
-
 function R(){
   const q=document.getElementById("search").value.toLowerCase();
   let it=P.filter(p=>(ac==="todas"||p.categoria===ac)&&(p.nombre+" "+(p.nombre_cientifico||"")+" "+(p.descripcion||"")).toLowerCase().includes(q));
