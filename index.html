@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="es"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Lo de María · Vivero en Escobar. Plantas de interior, exterior, árboles, semillas y macetas. Pagá con Mercado Pago o transferencia y retirá en el vivero.">
+<meta name="description" content="Lo de María · Vivero en Escobar. Plantas de interior, exterior, árboles, semillas y macetas.">
 <title>Lo de María · Vivero en Escobar</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -79,12 +79,13 @@ nav a:hover::after{width:100%}
 .filtro.act{background:var(--verde);color:var(--crema);border-color:var(--verde)}
 .count{font-size:.8rem;color:var(--verde-c);margin-bottom:1.8rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:2rem}
-.card{background:#fff;border-radius:14px;overflow:hidden;transition:.4s;border:1px solid rgba(15,46,32,.06)}
+.card{background:#fff;border-radius:14px;overflow:hidden;transition:.4s;border:1px solid rgba(15,46,32,.06);position:relative}
 .card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(15,46,32,.12)}
-.card-img{height:300px;position:relative;overflow:hidden}
+.card-img{height:300px;position:relative;overflow:hidden;background:var(--arena)}
 .card-img img{transition:.6s}
 .card:hover .card-img img{transform:scale(1.05)}
 .card-tag{position:absolute;top:1rem;left:1rem;background:rgba(255,255,255,.95);padding:.35rem .8rem;font-size:.6rem;letter-spacing:.2em;color:var(--verde);border-radius:999px;font-weight:500}
+.card-destacado{position:absolute;top:1rem;right:1rem;background:var(--verde);color:var(--crema);padding:.3rem .7rem;font-size:.6rem;letter-spacing:.15em;border-radius:999px;font-weight:500}
 .card-body{padding:1.4rem}
 .card-body h3{font-size:1.35rem;color:var(--verde)}
 .card-body .sci{font-family:var(--serif);font-style:italic;color:var(--verde-c);font-size:.85rem;margin:.2rem 0 .7rem}
@@ -115,6 +116,9 @@ footer{background:var(--verde);color:#a8c4b3;padding:3.5rem 6% 2rem}
 .drawer-foot .btn{width:100%;justify-content:center;background:var(--verde);color:var(--crema)}
 .overlay{position:fixed;inset:0;background:rgba(15,46,32,.4);opacity:0;pointer-events:none;transition:.3s;z-index:55}
 .overlay.show{opacity:1;pointer-events:auto}
+.whatsapp-float{position:fixed;bottom:2rem;right:2rem;background:#25D366;color:#fff;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-size:2rem;box-shadow:0 4px 20px rgba(37,211,102,.4);z-index:50;transition:.3s;text-decoration:none}
+.whatsapp-float:hover{transform:scale(1.1)}
+.loading{text-align:center;padding:3rem;color:var(--verde-c);font-style:italic}
 @media(max-width:900px){.hero{grid-template-columns:1fr}.hero-right{height:48vh}.cats{grid-template-columns:1fr 1fr}.steps,.mapa,.galeria{grid-template-columns:1fr}.galeria figure{height:240px}nav{display:none}.grid{grid-template-columns:1fr 1fr}.card-img{height:200px}}
 </style></head><body>
 
@@ -134,7 +138,6 @@ footer{background:var(--verde);color:#a8c4b3;padding:3.5rem 6% 2rem}
     <div class="hero-feat"><span>Asesoramiento personalizado</span><span>Mercado Pago o transferencia</span><span>Retiro en el vivero</span></div>
   </div>
   <div class="hero-right">
-    <!-- 👉 TU FOTO 2 (invernáculo con pasillo): reemplazá el src por img/invernaculo.jpg cuando la subas -->
     <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1200&q=80" alt="Invernáculo Lo de María">
     <div class="hero-tag"><small>ESCOBAR · BUENOS AIRES</small><strong>La naturaleza, cerca tuyo.</strong></div>
   </div>
@@ -156,17 +159,14 @@ footer{background:var(--verde);color:#a8c4b3;padding:3.5rem 6% 2rem}
 
 <section class="galeria">
   <figure>
-    <!-- 👉 TU FOTO 2: invernáculo -->
     <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=800&q=80" alt="Invernáculo">
     <figcaption>El invernáculo</figcaption>
   </figure>
   <figure>
-    <!-- 👉 TU FOTO 3: Ficus lyrata en macetas rojas -->
     <img src="https://images.unsplash.com/photo-1612361615884-f6d2877eb849?w=800&q=80" alt="Ficus lyrata">
     <figcaption>Ficus lyrata</figcaption>
   </figure>
   <figure>
-    <!-- 👉 TU FOTO 1: árboles jóvenes con tutores -->
     <img src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=800&q=80" alt="Árboles del vivero">
     <figcaption>Árboles del vivero</figcaption>
   </figure>
@@ -203,7 +203,7 @@ footer{background:var(--verde);color:#a8c4b3;padding:3.5rem 6% 2rem}
     <button class="filtro" data-c="macetas">Macetas</button>
   </div>
   <p class="count" id="count"></p>
-  <div class="grid" id="grid"></div>
+  <div class="grid" id="grid"><p class="loading">Cargando productos...</p></div>
 </section>
 
 <footer id="contacto">
@@ -214,6 +214,8 @@ footer{background:var(--verde);color:#a8c4b3;padding:3.5rem 6% 2rem}
   </div>
   <div class="foot-bot"><span>© 2026 Lo de María</span><span>Hecho con 🌿 en Escobar</span></div>
 </footer>
+
+<a href="https://wa.me/5491112345678" class="whatsapp-float" target="_blank" rel="noopener" title="Chateá con nosotros">💬</a>
 
 <div class="overlay" id="ov" onclick="closeD()"></div>
 <aside class="drawer" id="dr">
@@ -227,50 +229,86 @@ footer{background:var(--verde);color:#a8c4b3;padding:3.5rem 6% 2rem}
 </aside>
 
 <script>
-const P=[
-{id:1,n:"Monstera deliciosa",s:"Monstera deliciosa",c:"interior",p:18500,feat:true,img:"https://images.unsplash.com/photo-1614594975525-e45190c55d0b?w=600&q=80",d:"Hojas grandes y fenestradas, protagonista de cualquier living luminoso."},
-{id:2,n:"Ficus lyrata",s:"Ficus lyrata",c:"interior",p:34700,feat:true,img:"https://images.unsplash.com/photo-1612361615884-f6d2877eb849?w=600&q=80",d:"El clásico de hoja de violín: grandes hojas brillantes en cualquier ambiente."}, // 👉 TU FOTO 3 → img/ficus.jpg
-{id:3,n:"Sansevieria",s:"Dracaena trifasciata",c:"interior",p:24500,feat:true,img:"https://images.unsplash.com/photo-1599598425947-320d3b66d086?w=600&q=80",d:"Resistente y de poco mantenimiento. Ideal para quienes empiezan."},
-{id:4,n:"Pothos dorado",s:"Epipremnum aureum",c:"interior",p:12900,img:"https://images.unsplash.com/photo-1596547610056-b44182f1b1d9?w=600&q=80",d:"Colgante, casi indestructible y perfecta para repisas altas."},
-{id:5,n:"Calathea",s:"Goeppertia orbifolia",c:"interior",p:26800,img:"https://images.unsplash.com/photo-1600411833196-7c1f6b1a8b90?w=600&q=80",d:"Hojas rayadas que se mueven con la luz. Ama la humedad."},
-{id:6,n:"Helecho Boston",s:"Nephrolepis exaltata",c:"interior",p:15400,img:"https://images.unsplash.com/photo-1597848212624-a19eb35e2651?w=600&q=80",d:"Plumaje verde para baños luminosos y macetas colgantes."},
-{id:7,n:"Lavanda",s:"Lavandula angustifolia",c:"exterior",p:13200,feat:true,img:"https://images.unsplash.com/photo-1468327768560-75b778cbb551?w=600&q=80",d:"Aroma, flores violetas y polinizadores al jardín."},
-{id:8,n:"Romero",s:"Salvia rosmarinus",c:"exterior",p:11500,img:"https://images.unsplash.com/photo-1515586000433-45406d8e6662?w=600&q=80",d:"Aromática mediterránea, resistente al sol pleno."},
-{id:9,n:"Geranio",s:"Pelargonium spp.",c:"exterior",p:9800,img:"https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80",d:"El clásico de balcones: florece casi todo el año."},
-{id:10,n:"Hortensia",s:"Hydrangea macrophylla",c:"exterior",p:22600,img:"https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=600&q=80",d:"Floraciones enormes en semisombra fresca."},
-{id:11,n:"Jazmín",s:"Jasminum officinale",c:"exterior",p:17300,img:"https://images.unsplash.com/photo-1589993389043-ec3508ae8d0a?w=600&q=80",d:"Perfume nocturno y floración blanca de primavera."},
-{id:12,n:"Tilo / Árboles de vivero",s:"Tilia cordata",c:"arboles",p:42000,feat:true,img:"https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=600&q=80",d:"Árboles jóvenes con tutor, listos para dar sombra. Como los del vivero."}, // 👉 TU FOTO 1 → img/arboles.jpg
-{id:13,n:"Jacarandá",s:"Jacaranda mimosifolia",c:"arboles",p:45000,img:"https://images.unsplash.com/photo-1542361345-89e58247f2d5?w=600&q=80",d:"Lila en primavera; sombra fresca para patios amplios."},
-{id:14,n:"Ceibo",s:"Erythrina crista-galli",c:"arboles",p:68000,img:"https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?w=600&q=80",d:"Nuestra flor nacional: rojo intenso y refugio de aves."},
-{id:15,n:"Limonero",s:"Citrus limon",c:"arboles",p:33500,img:"https://images.unsplash.com/photo-1590502593747-42a996133562?w=600&q=80",d:"Citrus en maceta o a tierra: aroma y fruta fresca."},
-{id:16,n:"Girasol",s:"Helianthus annuus",c:"semillas",p:4500,img:"https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&q=80",d:"Fáciles y rápidas: perfectas para sembrar con chicos."},
-{id:17,n:"Albahaca",s:"Ocimum basilicum",c:"semillas",p:3800,img:"https://images.unsplash.com/photo-1618375569909-3c8616cf7733?w=600&q=80",d:"Aromática de cocina, del plantín a la maceta."},
-{id:18,n:"Tomate cherry",s:"Solanum lycopersicum",c:"semillas",p:5200,img:"https://images.unsplash.com/photo-1592841200221-a6898f307baa?w=600&q=80",d:"El huerto casero empieza acá. Sol pleno y riego parejo."},
-{id:19,n:"Maceta de barro",s:"Terracota artesanal",c:"macetas",p:16000,img:"https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=600&q=80",d:"Porosa y clásica: respira con tu planta."},
-{id:20,n:"Sustrato universal",s:"Mezcla equilibrada 5L",c:"macetas",p:8700,img:"https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&q=80",d:"Listo para trasplantar interior y exterior."}
-];
+let P=[];
 const CL={interior:"INTERIOR",exterior:"EXTERIOR",arboles:"ÁRBOLES",semillas:"SEMILLAS",macetas:"MACETAS"};
 const m=n=>"$ "+n.toLocaleString("es-AR");
 let ac="todas";
+
+async function cargarProductos(){
+  try{
+    const resp=await fetch('https://api.github.com/repos/proyectosdiversos/lo-de-maria/contents/data/productos');
+    const files=await resp.json();
+    const ymlFiles=files.filter(f=>f.name.endsWith('.yml')||f.name.endsWith('.yaml'));
+    const productos=[];
+    for(const file of ymlFiles){
+      const contentResp=await fetch(file.download_url);
+      const content=await contentResp.text();
+      const obj=parseYAML(content);
+      productos.push(obj);
+    }
+    P=productos;
+    R();
+  }catch(e){
+    console.error('Error cargando productos:',e);
+    document.getElementById('grid').innerHTML='<p class="loading">Error al cargar productos. Recargá la página.</p>';
+  }
+}
+
+function parseYAML(text){
+  const obj={};
+  const lines=text.split('\n');
+  let currentKey='';
+  let currentVal='';
+  let inMultiline=false;
+  for(let line of lines){
+    if(inMultiline){
+      if(line.startsWith('  ')||line.startsWith('\t')){
+        currentVal+='\n'+line.trim();
+      }else{
+        obj[currentKey]=currentVal.trim();
+        inMultiline=false;
+      }
+      continue;
+    }
+    const match=line.match(/^(\w[\w\s]*):\s*(.*)$/);
+    if(match){
+      if(currentKey)obj[currentKey]=currentVal.trim();
+      currentKey=match[1].trim();
+      currentVal=match[2].trim();
+      if(currentVal==='|'){
+        inMultiline=true;
+        currentVal='';
+      }
+    }
+  }
+  if(currentKey)obj[currentKey]=currentVal.trim();
+  if(obj.id)obj.id=parseInt(obj.id);
+  if(obj.precio)obj.precio=parseInt(obj.precio);
+  if(obj.destacado)obj.destacado=obj.destacado==='true';
+  return obj;
+}
+
 function R(){
   const q=document.getElementById("search").value.toLowerCase();
-  let it=P.filter(p=>(ac==="todas"||p.c===ac)&&(p.n+" "+p.s+" "+p.d).toLowerCase().includes(q));
-  const so={feat:(a,b)=>(b.feat?1:0)-(a.feat?1:0),"price-asc":(a,b)=>a.p-b.p,"price-desc":(a,b)=>b.p-a.p,name:(a,b)=>a.n.localeCompare(b.n)};
+  let it=P.filter(p=>(ac==="todas"||p.categoria===ac)&&(p.nombre+" "+(p.nombre_cientifico||"")+" "+(p.descripcion||"")).toLowerCase().includes(q));
+  const so={feat:(a,b)=>((b.destacado?1:0)-(a.destacado?1:0)),"price-asc":(a,b)=>a.precio-b.precio,"price-desc":(a,b)=>b.precio-a.precio,name:(a,b)=>a.nombre.localeCompare(b.nombre)};
   it.sort(so[document.getElementById("sort").value]);
   document.getElementById("count").textContent=it.length+" producto"+(it.length!==1?"s":"");
-  document.getElementById("grid").innerHTML=it.map(p=>`<div class="card"><div class="card-img"><span class="card-tag">${CL[p.c]}</span><img src="${p.img}" alt="${p.n}" loading="lazy"></div><div class="card-body"><h3>${p.n}</h3><div class="sci">${p.s}</div><p class="desc">${p.d}</p><div class="card-foot"><span class="price">${m(p.p)}</span><button class="add" onclick="add(${p.id})">Agregar</button></div></div></div>`).join("");
+  document.getElementById("grid").innerHTML=it.map(p=>`<div class="card"><div class="card-img"><span class="card-tag">${CL[p.categoria]||p.categoria.toUpperCase()}</span>${p.destacado?'<span class="card-destacado">DESTACADO</span>':''}<img src="${p.foto||'https://via.placeholder.com/300x300?text=Sin+foto'}" alt="${p.nombre}" loading="lazy"></div><div class="card-body"><h3>${p.nombre}</h3><div class="sci">${p.nombre_cientifico||''}</div><p class="desc">${p.descripcion||''}</p><div class="card-foot"><span class="price">${m(p.precio)}</span><button class="add" onclick="add(${p.id})">Agregar</button></div></div></div>`).join("");
 }
 function go(c){ac=c;document.querySelectorAll(".filtro").forEach(f=>f.classList.toggle("act",f.dataset.c===c));R();document.getElementById("catalogo").scrollIntoView({behavior:"smooth"});}
 document.getElementById("search").addEventListener("input",R);
 document.getElementById("sort").addEventListener("change",R);
 document.getElementById("filtros").addEventListener("click",e=>{const b=e.target.closest(".filtro");if(!b)return;ac=b.dataset.c;document.querySelectorAll(".filtro").forEach(f=>f.classList.toggle("act",f===b));R();});
-R();
+
 let cart=[];
-function add(id){const p=P.find(x=>x.id===id);const l=cart.find(x=>x.id===id);l?l.q++:cart.push({id:p.id,n:p.n,p:p.p,q:1});save();openD();}
+function add(id){const p=P.find(x=>x.id===id);const l=cart.find(x=>x.id===id);l?l.q++:cart.push({id:p.id,n:p.nombre,p:p.precio,q:1});save();openD();}
 function save(){localStorage.setItem("lm",JSON.stringify(cart));draw();}
 function draw(){document.getElementById("c").textContent=cart.reduce((s,i)=>s+i.q,0);document.getElementById("t").textContent=m(cart.reduce((s,i)=>s+i.p*i.q,0));document.getElementById("items").innerHTML=cart.length?cart.map(i=>`<div class="item"><span>${i.n} <span class="qty">×${i.q}</span></span><span>${m(i.p*i.q)}<button class="rm" onclick="rm(${i.id})">✕</button></span></div>`).join(""):`<p class="empty">Tu bolsa está vacía 🌿</p>`;}
 function rm(id){cart=cart.filter(x=>x.id!==id);save();}
 function openD(){dr.classList.add("open");ov.classList.add("show");}
 function closeD(){dr.classList.remove("open");ov.classList.remove("show");}
+
+cargarProductos();
 draw();
 </script></body></html>
