@@ -1,0 +1,8 @@
+id: 213
+nombre: "Árbol de jade"
+nombre_cientifico: "Crassula ovata"
+categoria: "interior"
+descripcion: "Suculenta arbustiva de hojas carnosas, apta para macetas y ambientes luminosos."
+cuidados: "Mucha luz; dejar secar completamente el sustrato entre riegos."
+precio:
+destacado: false
