@@ -1,0 +1,8 @@
+id: 142
+nombre: "Coleo"
+nombre_cientifico: "Coleus scutellarioides"
+categoria: "exterior"
+descripcion: "Planta ornamental apreciada por sus hojas de colores y dibujos intensos. Ideal para patios y macetas."
+cuidados: "Media sombra; riego regular; evitar sol fuerte de tarde."
+precio:
+destacado: false
