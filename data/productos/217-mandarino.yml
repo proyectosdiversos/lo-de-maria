@@ -1,0 +1,8 @@
+id: 217
+nombre: "Mandarino"
+nombre_cientifico: "Citrus reticulata"
+categoria: "arboles"
+descripcion: "Frutal cítrico de tamaño moderado, ideal para jardines familiares."
+cuidados: "Sol pleno; suelo fértil y drenado; proteger de heladas fuertes."
+precio:
+destacado: false
