@@ -238,16 +238,24 @@ let ac="todas";
 
 async function cargarProductos(){
   try{
-    const resp=await fetch('https://api.github.com/repos/proyectosdiversos/lo-de-maria/contents/data/productos');
-    const files=await resp.json();
-    const ymlFiles=files.filter(f=>f.name.endsWith('.yml')||f.name.endsWith('.yaml'));
-    const productos=[];
-    for(const file of ymlFiles){
-      const contentResp=await fetch(file.download_url);
-      const content=await contentResp.text();
-      const obj=parseYAML(content);
-      productos.push(obj);
+    // GitHub entrega el listado paginado; pedir todas las páginas evita que
+    // las categorías con IDs altos (semillas, macetas y sustratos) desaparezcan.
+    const base='https://api.github.com/repos/proyectosdiversos/lo-de-maria/contents/data/productos';
+    let files=[];
+    for(let page=1;page<=10;page++){
+      const resp=await fetch(base+'?per_page=100&page='+page);
+      if(!resp.ok)throw new Error('GitHub respondió '+resp.status);
+      const batch=await resp.json();
+      if(!Array.isArray(batch))throw new Error('Respuesta inesperada de GitHub');
+      files=files.concat(batch);
+      if(batch.length<100)break;
     }
+    const ymlFiles=files.filter(f=>/\\.ya?ml$/i.test(f.name));
+    const productos=await Promise.all(ymlFiles.map(async file=>{
+      const contentResp=await fetch(file.download_url);
+      if(!contentResp.ok)throw new Error('No se pudo leer '+file.name);
+      return parseYAML(await contentResp.text());
+    }));
     P=productos;
     R();
   }catch(e){
