@@ -1,0 +1,9 @@
+id: 163
+nombre: "Sansevieria"
+nombre_cientifico: "Dracaena trifasciata"
+categoria: "interior"
+descripcion: "Planta resistente de hojas erguidas; tolera interiores con poca luz y riegos espaciados."
+cuidados: "Luz indirecta o semisombra; riego escaso, dejar secar completamente."
+precio: 18000
+destacado: false
+foto: "https://commons.wikimedia.org/wiki/Special:FilePath/Sansevieria%20trifasciata?width=900"
