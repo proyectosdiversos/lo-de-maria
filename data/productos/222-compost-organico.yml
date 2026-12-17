@@ -4,5 +4,5 @@ nombre_cientifico: "Compost vegetal maduro"
 categoria: "tierra"
 descripcion: "Enmienda orgánica para mejorar estructura y fertilidad del suelo."
 cuidados: "Incorporar mezclado con la tierra, sin excederse."
-precio:
+precio: 9500
 destacado: false
