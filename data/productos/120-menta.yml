@@ -1,0 +1,8 @@
+id: 120
+nombre: "Menta"
+nombre_cientifico: "Mentha spicata"
+categoria: "exterior"
+descripcion: "Aromática de crecimiento vigoroso para macetas y huertas. Conviene cultivarla en recipiente propio."
+cuidados: "Media sombra o sol suave; sustrato húmedo."
+precio:
+destacado: false
