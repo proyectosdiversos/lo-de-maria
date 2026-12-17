@@ -554,26 +554,41 @@ async function cargarProductos(){
     const base='https://api.github.com/repos/proyectosdiversos/lo-de-maria/contents/data/productos';
     // La API de Contents ya devuelve los 156 elementos de esta carpeta en una
     // sola respuesta. Paginarla aquí repetía los mismos archivos diez veces.
-    const resp=await fetch(base+'?per_page=1000');
+    const resp=await fetch(base+'?per_page=1000',{cache:'no-store'});
     if(!resp.ok)throw new Error('GitHub respondió '+resp.status);
     const files=await resp.json();
     if(!Array.isArray(files))throw new Error('Respuesta inesperada de GitHub');
     const ymlFiles=files.filter(f=>/\.ya?ml$/i.test(f.name));
     const productos=[];
-    // Leer en tandas y tolerar archivos individuales que fallen: una sola ficha
-    // dañada o una respuesta lenta no debe dejar vacío todo el catálogo.
-    for(let i=0;i<ymlFiles.length;i+=20){
-      const batch=await Promise.allSettled(ymlFiles.slice(i,i+20).map(async file=>{
-        const contentResp=await fetch(file.download_url);
-        if(!contentResp.ok)throw new Error('No se pudo leer '+file.name);
-        return parseYAML(await contentResp.text());
+    const fallidas=[];
+    // Leer el inventario completo sin duplicar páginas. Reintentar fichas que fallen
+    // y no ocultar productos por un error transitorio de red.
+    for(let i=0;i<ymlFiles.length;i+=15){
+      const batch=await Promise.all(ymlFiles.slice(i,i+15).map(async file=>{
+        const urls=[file.download_url,'https://raw.githubusercontent.com/proyectosdiversos/lo-de-maria/main/data/productos/'+encodeURIComponent(file.name)];
+        let lastError=null;
+        for(const url of urls){
+          for(let intento=0;intento<2;intento++){
+            try{
+              const contentResp=await fetch(url,{cache:'no-store'});
+              if(!contentResp.ok)throw new Error('HTTP '+contentResp.status);
+              const ficha=parseYAML(await contentResp.text());
+              if(!ficha||!ficha.id||!ficha.nombre)throw new Error('Ficha sin ID o nombre');
+              return ficha;
+            }catch(e){lastError=e;}
+          }
+        }
+        throw new Error(file.name+': '+(lastError?.message||'no se pudo leer'));
       }));
-      for(const result of batch){
-        if(result.status==='fulfilled'&&result.value&&result.value.id)productos.push(result.value);
-        else console.warn('Se omitió una ficha que no pudo cargarse:',result.reason);
+      for(let j=0;j<batch.length;j++){
+        if(batch[j].status==='fulfilled')productos.push(batch[j].value);
+        else fallidas.push(batch[j].reason?.message||'Ficha no disponible');
       }
     }
-    if(!productos.length)throw new Error('No se pudo cargar ninguna ficha del catálogo');
+    if(fallidas.length)throw new Error('No se pudieron recuperar '+fallidas.length+' fichas: '+fallidas.slice(0,5).join('; '));
+    const unicos=new Map();
+    productos.forEach(p=>unicos.set(p.id,p));
+    if(!unicos.size)throw new Error('No se pudo cargar ninguna ficha del catálogo');
     productos.forEach(p=>{p.categoria=String(p.categoria||"").trim().toLowerCase();});
     // Precios orientativos de referencia (ARS); los precios cargados en cada ficha tienen prioridad.
     const preciosOrientativos={
@@ -589,7 +604,7 @@ async function cargarProductos(){
       242:8500,243:14000,244:28000,245:22000,246:12000,247:18000,248:32000,249:9000,
       250:7500,251:5500,252:12000,253:9000,254:11000,255:8500,256:12000
     };
-    P=productos.map(p=>({...p,precio:p.precio||preciosOrientativos[p.id]||0}));
+    P=[...unicos.values()].map(p=>({...p,precio:p.precio||preciosOrientativos[p.id]||0}));
     R();
   }catch(e){
     console.error('Error cargando productos:',e);
@@ -625,31 +640,77 @@ function R(){
 
   it.filter(p=>!p.foto).forEach(p=>resolverFotoAlternativa(p.id));
 }
-// Fotografías locales de respaldo. El catálogo no tiene aún una foto cargada
-// en cada ficha; usamos imágenes del propio vivero y evitamos 155 búsquedas
-// simultáneas a servicios externos que dejaban las tarjetas sin imagen.
-const fotosRespaldo={
-  interior:"img/ficus.png",
-  exterior:"img/invernaculo.png",
-  arboles:"img/arboles.png",
-  semillas:"img/invernaculo.png",
-  macetas:"img/invernaculo.png",
-  tierra:"img/invernaculo.png"
-};
+// Recuperación de fotografías por especie mediante Wikimedia Commons.
+// Se conserva cualquier foto cargada en la ficha y solo se busca otra si falta o falla.
+const fotosPendientes={};
+const colaFotos=[];
+let fotosActivas=0;
+const MAX_FOTOS_SIMULTANEAS=4;
+
 function resolverFotoAlternativa(id){
   const p=P.find(x=>x.id===id);if(!p)return;
-  const fallback=fotosRespaldo[p.categoria]||"img/invernaculo.png";
   const target=document.getElementById("foto-p-"+id)||Array.from(document.querySelectorAll(".card-img img")).find(x=>x.alt===p.nombre);
-  if(!target||target.dataset.respaldo==="1")return;
-  if(target.tagName==="IMG"){
-    target.onerror=null;
-    target.src=fallback;
-    target.dataset.respaldo="1";
-  }else{
-    const img=document.createElement("img");
-    img.src=fallback;img.alt=p.nombre+" · imagen ilustrativa del vivero";img.loading="lazy";
-    img.onerror=()=>{const placeholder=document.createElement("div");placeholder.className="no-photo";placeholder.textContent="🌿";placeholder.setAttribute("aria-label","Imagen no disponible");img.replaceWith(placeholder);};
-    target.replaceWith(img);
+  if(!target||target.dataset.resolviendo==="1"||target.dataset.resuelto==="1")return;
+  target.dataset.resolviendo="1";
+  colaFotos.push({id});
+  procesarColaFotos();
+}
+
+function procesarColaFotos(){
+  while(fotosActivas<MAX_FOTOS_SIMULTANEAS&&colaFotos.length){
+    const job=colaFotos.shift();
+    fotosActivas++;
+    (async()=>{
+      const p=P.find(x=>x.id===job.id);
+      try{
+        if(!p)return;
+        if(!fotosPendientes[job.id]){
+          const extra=p.categoria==="semillas"?" seeds":p.categoria==="macetas"?" flower pot":p.categoria==="tierra"?" soil compost potting mix":" plant";
+          const term=(p.nombre_cientifico||p.nombre)+extra;
+          fotosPendientes[job.id]=(async()=>{
+            const url="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch="+encodeURIComponent("filetype:bitmap "+term)+"&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url&iiurlwidth=900&format=json&origin=*";
+            const res=await fetch(url);
+            if(!res.ok)throw new Error("Commons respondió "+res.status);
+            const data=await res.json();
+            const pages=Object.values(data.query?.pages||{});
+            const page=pages.find(x=>x.imageinfo?.[0]?.thumburl||x.imageinfo?.[0]?.url);
+            return page?.imageinfo?.[0]?.thumburl||page?.imageinfo?.[0]?.url||null;
+          })().catch(()=>null);
+        }
+        const src=await fotosPendientes[job.id];
+        const current=document.getElementById("foto-p-"+job.id)||Array.from(document.querySelectorAll(".card-img img")).find(x=>x.alt===p.nombre);
+        if(!current)return;
+        if(src){
+          if(current.tagName==="IMG"){
+            current.onerror=null;
+            current.src=src;
+            current.dataset.resuelto="1";
+            current.dataset.resolviendo="0";
+          }else{
+            const img=document.createElement("img");
+            img.src=src;img.alt=p.nombre;img.loading="lazy";img.dataset.resuelto="1";
+            img.onerror=()=>{
+              const placeholder=document.createElement("div");
+              placeholder.className="no-photo";placeholder.textContent="🌿";
+              placeholder.setAttribute("aria-label","Fotografía no disponible");
+              img.replaceWith(placeholder);
+            };
+            current.replaceWith(img);
+          }
+        }else if(current.tagName==="IMG"){
+          const placeholder=document.createElement("div");
+          placeholder.className="no-photo";placeholder.textContent="🌿";
+          placeholder.setAttribute("aria-label","Fotografía no disponible");
+          current.replaceWith(placeholder);
+        }else{
+          current.dataset.resolviendo="0";
+          current.setAttribute("aria-label","Fotografía no disponible");
+        }
+      }finally{
+        fotosActivas--;
+        procesarColaFotos();
+      }
+    })();
   }
 }
 function go(c){ac=c;document.querySelectorAll(".filtro").forEach(f=>f.classList.toggle("act",f.dataset.c===c));R();document.getElementById("catalogo").scrollIntoView({behavior:"smooth"});}
