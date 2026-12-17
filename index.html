@@ -297,6 +297,28 @@ function R(){
   it.sort(so[document.getElementById("sort").value]);
   document.getElementById("count").textContent=it.length+" producto"+(it.length!==1?"s":"");
   document.getElementById("grid").innerHTML=it.map(p=>`<div class="card"><div class="card-img"><span class="card-tag">${CL[p.categoria]||p.categoria.toUpperCase()}</span>${p.destacado?'<span class="card-destacado">DESTACADO</span>':''}${p.foto?`<img src="${p.foto}" alt="${p.nombre}" loading="lazy" onerror="resolverFotoAlternativa(${p.id})">`:`<div class="no-photo" id="foto-p-${p.id}" aria-label="Buscando fotografía">🌿</div>`}</div><div class="card-body"><h3>${p.nombre}</h3><div class="sci">${p.nombre_cientifico||""}</div><p class="desc">${p.descripcion||''}</p><div class="card-foot"><span class="price">${p.precio?m(p.precio):"Consultar precio"}</span></div><div class="buy-row"><div class="qty-picker" aria-label="Cantidad"><button type="button" onclick="changeCardQty(${p.id},-1)" aria-label="Restar">−</button><span id="cq-${p.id}">1</span><button type="button" onclick="changeCardQty(${p.id},1)" aria-label="Sumar">+</button></div><button class="add" onclick="add(${p.id})">${p.precio?`Agregar · ${m(p.precio)}`:"Consultar y agregar"}</button></div></div></div>`).join("");
+
+  it.filter(p=>!p.foto).forEach(p=>resolverFotoAlternativa(p.id));
+}
+const fotosPendientes={};
+async function resolverFotoAlternativa(id){
+  const p=P.find(x=>x.id===id);if(!p)return;
+  const actual=document.getElementById("foto-p-"+id)||Array.from(document.querySelectorAll(".card-img img")).find(x=>x.alt===p.nombre);
+  if(!actual||actual.dataset.resolviendo==="1"||actual.dataset.resuelto==="1")return;
+  actual.dataset.resolviendo="1";
+  if(!fotosPendientes[id])fotosPendientes[id]=(async()=>{
+    const extra=p.categoria==="semillas"?" seeds":p.categoria==="macetas"?" flower pot":" plant";
+    const term=(p.nombre_cientifico||p.nombre)+extra;
+    const url="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch="+encodeURIComponent("filetype:bitmap "+term)+"&gsrnamespace=6&gsrlimit=5&prop=imageinfo&iiprop=url&iiurlwidth=900&format=json&origin=*";
+    const res=await fetch(url);if(!res.ok)throw new Error("Commons");const data=await res.json();
+    const pages=Object.values(data.query?.pages||{});const page=pages.find(x=>x.imageinfo?.[0]?.thumburl||x.imageinfo?.[0]?.url);
+    return page?.imageinfo?.[0]?.thumburl||page?.imageinfo?.[0]?.url||null;
+  })().catch(()=>null);
+  const src=await fotosPendientes[id];if(!src)return;
+  const target=document.getElementById("foto-p-"+id)||Array.from(document.querySelectorAll(".card-img img")).find(x=>x.alt===p.nombre);
+  if(!target)return;
+  if(target.tagName==="IMG"){target.onerror=null;target.src=src;target.dataset.resuelto="1";}
+  else{const img=document.createElement("img");img.src=src;img.alt=p.nombre;img.loading="lazy";img.onerror=()=>img.remove();target.replaceWith(img);}
 }
 function go(c){ac=c;document.querySelectorAll(".filtro").forEach(f=>f.classList.toggle("act",f.dataset.c===c));R();document.getElementById("catalogo").scrollIntoView({behavior:"smooth"});}
 document.getElementById("search").addEventListener("input",R);
