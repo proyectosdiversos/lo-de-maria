@@ -1,0 +1,8 @@
+id: 239
+nombre: "Semillas de césped"
+nombre_cientifico: "Mezcla de gramíneas para césped"
+categoria: "semillas"
+descripcion: "Mezcla para implantación o resiembra de superficies verdes. Composición según variedad disponible."
+cuidados: "Preparar el terreno, distribuir uniformemente y mantener húmedo hasta establecer."
+precio:
+destacado: false
