@@ -1,0 +1,8 @@
+id: 147
+nombre: "Gomero"
+nombre_cientifico: "Ficus elastica"
+categoria: "arboles"
+descripcion: "Árbol tropical de hojas grandes, brillantes y coriáceas. En maceta se mantiene como ejemplar ornamental de interior luminoso o patio protegido; en exterior puede alcanzar gran tamaño."
+cuidados: "Luz intensa indirecta; evitar frío y heladas. Riego moderado cuando se seque la capa superior. La savia puede irritar y es tóxica si se ingiere."
+precio:
+destacado: false
