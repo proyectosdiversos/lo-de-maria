@@ -434,6 +434,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  .whatsapp-float{bottom:calc(1rem + env(safe-area-inset-bottom,0px))}
 }
 
+/* En pantallas muy angostas, una tarjeta por fila para conservar legibles
+   el selector de cantidad y el botón Agregar. No se alteran sus acciones. */
+@media(max-width:380px){
+  .grid{grid-template-columns:minmax(0,1fr);gap:1rem}
+  .card-img{aspect-ratio:16/10}
+  .buy-row{display:flex;flex-direction:row;align-items:center;gap:.65rem}
+  .qty-picker{align-self:auto;flex:0 0 auto}
+  .add{width:auto;min-width:0;flex:1;white-space:normal}
+}
+
 </style></head><body>
 
 <div class="top">VIVERO EN ESCOBAR · PLANTAS PARA CADA ESPACIO</div>
@@ -542,15 +552,12 @@ async function cargarProductos(){
     // GitHub entrega el listado paginado; pedir todas las páginas evita que
     // las categorías con IDs altos (semillas, macetas y sustratos) desaparezcan.
     const base='https://api.github.com/repos/proyectosdiversos/lo-de-maria/contents/data/productos';
-    let files=[];
-    for(let page=1;page<=10;page++){
-      const resp=await fetch(base+'?per_page=100&page='+page);
-      if(!resp.ok)throw new Error('GitHub respondió '+resp.status);
-      const batch=await resp.json();
-      if(!Array.isArray(batch))throw new Error('Respuesta inesperada de GitHub');
-      files=files.concat(batch);
-      if(batch.length<100)break;
-    }
+    // La API de Contents ya devuelve los 156 elementos de esta carpeta en una
+    // sola respuesta. Paginarla aquí repetía los mismos archivos diez veces.
+    const resp=await fetch(base+'?per_page=1000');
+    if(!resp.ok)throw new Error('GitHub respondió '+resp.status);
+    const files=await resp.json();
+    if(!Array.isArray(files))throw new Error('Respuesta inesperada de GitHub');
     const ymlFiles=files.filter(f=>/\.ya?ml$/i.test(f.name));
     const productos=[];
     // Leer en tandas y tolerar archivos individuales que fallen: una sola ficha
@@ -618,25 +625,32 @@ function R(){
 
   it.filter(p=>!p.foto).forEach(p=>resolverFotoAlternativa(p.id));
 }
-const fotosPendientes={};
-async function resolverFotoAlternativa(id){
+// Fotografías locales de respaldo. El catálogo no tiene aún una foto cargada
+// en cada ficha; usamos imágenes del propio vivero y evitamos 155 búsquedas
+// simultáneas a servicios externos que dejaban las tarjetas sin imagen.
+const fotosRespaldo={
+  interior:"img/ficus.png",
+  exterior:"img/invernaculo.png",
+  arboles:"img/arboles.png",
+  semillas:"img/invernaculo.png",
+  macetas:"img/invernaculo.png",
+  tierra:"img/invernaculo.png"
+};
+function resolverFotoAlternativa(id){
   const p=P.find(x=>x.id===id);if(!p)return;
-  const actual=document.getElementById("foto-p-"+id)||Array.from(document.querySelectorAll(".card-img img")).find(x=>x.alt===p.nombre);
-  if(!actual||actual.dataset.resolviendo==="1"||actual.dataset.resuelto==="1")return;
-  actual.dataset.resolviendo="1";
-  if(!fotosPendientes[id])fotosPendientes[id]=(async()=>{
-    const extra=p.categoria==="semillas"?" seeds":p.categoria==="macetas"?" flower pot":p.categoria==="tierra"?" soil compost potting mix":" plant";
-    const term=(p.nombre_cientifico||p.nombre)+extra;
-    const url="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch="+encodeURIComponent("filetype:bitmap "+term)+"&gsrnamespace=6&gsrlimit=5&prop=imageinfo&iiprop=url&iiurlwidth=900&format=json&origin=*";
-    const res=await fetch(url);if(!res.ok)throw new Error("Commons");const data=await res.json();
-    const pages=Object.values(data.query?.pages||{});const page=pages.find(x=>x.imageinfo?.[0]?.thumburl||x.imageinfo?.[0]?.url);
-    return page?.imageinfo?.[0]?.thumburl||page?.imageinfo?.[0]?.url||null;
-  })().catch(()=>null);
-  const src=await fotosPendientes[id];if(!src)return;
+  const fallback=fotosRespaldo[p.categoria]||"img/invernaculo.png";
   const target=document.getElementById("foto-p-"+id)||Array.from(document.querySelectorAll(".card-img img")).find(x=>x.alt===p.nombre);
-  if(!target)return;
-  if(target.tagName==="IMG"){target.onerror=null;target.src=src;target.dataset.resuelto="1";}
-  else{const img=document.createElement("img");img.src=src;img.alt=p.nombre;img.loading="lazy";img.onerror=()=>img.remove();target.replaceWith(img);}
+  if(!target||target.dataset.respaldo==="1")return;
+  if(target.tagName==="IMG"){
+    target.onerror=null;
+    target.src=fallback;
+    target.dataset.respaldo="1";
+  }else{
+    const img=document.createElement("img");
+    img.src=fallback;img.alt=p.nombre+" · imagen ilustrativa del vivero";img.loading="lazy";
+    img.onerror=()=>{const placeholder=document.createElement("div");placeholder.className="no-photo";placeholder.textContent="🌿";placeholder.setAttribute("aria-label","Imagen no disponible");img.replaceWith(placeholder);};
+    target.replaceWith(img);
+  }
 }
 function go(c){ac=c;document.querySelectorAll(".filtro").forEach(f=>f.classList.toggle("act",f.dataset.c===c));R();document.getElementById("catalogo").scrollIntoView({behavior:"smooth"});}
 document.getElementById("search").addEventListener("input",R);
