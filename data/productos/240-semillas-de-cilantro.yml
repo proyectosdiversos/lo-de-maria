@@ -1,0 +1,8 @@
+id: 240
+nombre: "Semillas de cilantro"
+nombre_cientifico: "Coriandrum sativum"
+categoria: "semillas"
+descripcion: "Aromática culinaria para huerta y macetas."
+cuidados: "Sembrar directamente; evitar trasplantes y calor extremo."
+precio:
+destacado: false
