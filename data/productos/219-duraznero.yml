@@ -1,0 +1,8 @@
+id: 219
+nombre: "Duraznero"
+nombre_cientifico: "Prunus persica"
+categoria: "arboles"
+descripcion: "Frutal de hoja caduca y floración primaveral, para jardines soleados."
+cuidados: "Sol pleno; suelo profundo y drenado; poda y riego estacional."
+precio:
+destacado: false
