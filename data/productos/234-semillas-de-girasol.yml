@@ -1,0 +1,8 @@
+id: 234
+nombre: "Semillas de girasol"
+nombre_cientifico: "Helianthus annuus"
+categoria: "semillas"
+descripcion: "Flor ornamental de gran porte, atractiva para polinizadores."
+cuidados: "Sembrar directamente al sol, dejando espacio para su desarrollo."
+precio:
+destacado: false
