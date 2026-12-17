@@ -1,0 +1,8 @@
+id: 119
+nombre: "Albahaca"
+nombre_cientifico: "Ocimum basilicum"
+categoria: "exterior"
+descripcion: "Aromática de hojas perfumadas para huerta y cocina. Crece con fuerza en épocas cálidas."
+cuidados: "Sol de mañana o pleno sol; riego regular."
+precio:
+destacado: false
