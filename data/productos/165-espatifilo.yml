@@ -1,0 +1,9 @@
+id: 165
+nombre: "Espatifilo"
+nombre_cientifico: "Spathiphyllum wallisii"
+categoria: "interior"
+descripcion: "Planta de hojas verdes y flores blancas, excelente para interiores luminosos."
+cuidados: "Luz indirecta; mantener sustrato ligeramente húmedo."
+precio: 22000
+destacado: false
+foto: "https://commons.wikimedia.org/wiki/Special:FilePath/Spathiphyllum%20wallisii?width=900"
