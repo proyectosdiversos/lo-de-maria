@@ -338,6 +338,102 @@ button, input, select { max-width:100%; }
   .drawer-foot .btn { padding:.85rem 1rem; }
 }
 
+
+/* Pulido visual: jerarquía editorial, aire y controles consistentes */
+:root{--verde:#173b2b;--verde-m:#315f45;--verde-c:#66836f;--crema:#f7f5ee;--arena:#eae8dc}
+body{background:#faf9f5}
+.top{font-size:.66rem;letter-spacing:.22em;background:#173b2b;padding:.58rem 1rem}
+header{padding:1rem 5%;box-shadow:0 5px 22px rgba(23,59,43,.045);background:rgba(250,249,245,.96)}
+.brand-name{font-size:1.62rem;letter-spacing:-.035em}
+.logo{border-radius:50%;background:#f1f4eb}
+nav{gap:1.7rem}
+nav a{text-decoration:none;font-weight:500;font-size:.82rem}
+.hero{min-height:min(760px,78vh)}
+.hero-left{padding:clamp(3rem,7vw,7rem)}
+.hero h1{max-width:11ch;font-size:clamp(3rem,5.4vw,5.2rem);line-height:.99}
+.hero p{font-size:1rem;line-height:1.8}
+.hero-right{min-height:520px;overflow:hidden}
+.hero-right:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,30,19,.28),transparent 42%);pointer-events:none}
+.hero-tag{z-index:1}
+.btn{min-height:48px;padding:.85rem 1.55rem}
+.cats{grid-template-columns:repeat(6,minmax(0,1fr))}
+.cat{padding:2rem 1.25rem;min-width:0}
+.cat h3{font-size:1.18rem}
+.cat p{line-height:1.5}
+.catalogo{padding:6rem max(5%,calc((100% - 1380px)/2))}
+.cat-head{margin-bottom:2rem}
+.search,.sort{min-height:48px;border-color:#dce2d8;box-shadow:0 2px 8px rgba(23,59,43,.025)}
+.filtro{padding:.62rem 1.15rem;font-weight:500}
+.filtro:hover{border-color:var(--verde);background:#edf1e9}
+.grid{grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:1.35rem}
+.card{border:1px solid #e9ebe4;border-radius:16px;box-shadow:0 4px 18px rgba(23,59,43,.045)}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(23,59,43,.11)}
+.card-img{height:auto;aspect-ratio:4/4.35;background:#edf0e8}
+.card-body{padding:1.2rem 1.25rem 1.25rem}
+.card-body h3{font-size:1.28rem;line-height:1.15}
+.card-body .desc{min-height:3.2em}
+.price{font-size:1.35rem}
+.add{background:#f4f6f0;font-weight:600;padding:.68rem 1rem}
+.add:hover{background:var(--verde);border-color:var(--verde)}
+.qty-picker{border-color:#dce2d8}
+.steps{max-width:1400px;margin:auto;padding-top:5rem;padding-bottom:5rem}
+.step{padding:1.3rem;border-top:1px solid #dce2d8}
+.step-num{font-size:2.4rem}
+.about{padding-top:5rem;padding-bottom:5rem}
+.about-side{border-radius:4px}
+.galeria{gap:8px;background:var(--crema)}
+.galeria figure{height:clamp(220px,28vw,380px)}
+.mapa-info{padding:clamp(2.5rem,6vw,5.5rem)}
+.mapa-card{background:linear-gradient(135deg,#e3eadc,#b9cbb5)}
+footer{padding-top:4rem}
+.drawer{box-shadow:-18px 0 55px rgba(0,0,0,.18)}
+.drawer-head h3{font-size:1.55rem}
+.drawer-foot{background:#f3f1e8}
+.whatsapp-float{box-shadow:0 8px 24px rgba(37,211,102,.28)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9ab99b;outline-offset:3px}
+@media(max-width:900px){
+ .cats{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .hero{min-height:0}
+ .hero-left{padding:4rem 7%}
+ .hero-right{min-height:340px;height:48vw}
+ .catalogo{padding:4.5rem 5%}
+}
+@media(max-width:640px){
+ .top{font-size:.53rem;letter-spacing:.09em}
+ header{padding:.72rem 3.5%;box-shadow:0 3px 14px rgba(23,59,43,.06)}
+ .brand-name{font-size:1.18rem}
+ .hero-left{padding:3rem 6%}
+ .hero h1{font-size:clamp(2.5rem,10vw,3.25rem);max-width:10ch;line-height:1}
+ .hero p{line-height:1.7}
+ .hero-feat{gap:.65rem 1rem;margin-top:1.6rem}
+ .hero-feat span{font-size:.68rem}
+ .hero-right{height:66vw;min-height:230px;max-height:330px}
+ .cats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cat{padding:1.15rem .9rem}
+ .cat h3{font-size:1.02rem}
+ .cat p{font-size:.72rem}
+ .catalogo{padding:3.5rem 4%}
+ .cat-head{margin-bottom:1.2rem}
+ .cat-head h2{font-size:2rem}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+ .card{border-radius:12px}
+ .card-img{aspect-ratio:4/4.5}
+ .card-body{padding:.75rem}
+ .card-body h3{font-size:.98rem}
+ .card-body .desc{font-size:.72rem;line-height:1.42}
+ .price{font-size:1rem}
+ .add{min-height:38px;padding:.5rem .35rem;font-size:.7rem}
+ .filtro{font-size:.72rem;padding:.48rem .72rem}
+ .steps{padding:3rem 6%;gap:1rem}
+ .step{padding:1rem .2rem}
+ .about{padding:3.5rem 6%}
+ .galeria{gap:5px}
+ .galeria figure{height:210px}
+ .mapa-info{padding:3.5rem 6%}
+ .foot-top{gap:1.8rem}
+ .whatsapp-float{bottom:calc(1rem + env(safe-area-inset-bottom,0px))}
+}
+
 </style></head><body>
 
 <div class="top">VIVERO EN ESCOBAR · PLANTAS PARA CADA ESPACIO</div>
