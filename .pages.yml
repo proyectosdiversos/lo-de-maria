@@ -64,5 +64,5 @@ content:
         label: Fotografía
         type: image
         options:
-          path: ''
+          media: productos
           extensions: [jpg, jpeg, png, webp]
