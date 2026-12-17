@@ -1,0 +1,8 @@
+id: 193
+nombre: "Rosa amarilla"
+nombre_cientifico: "Rosa hybrida"
+categoria: "exterior"
+descripcion: "Rosal de flores amarillas que aporta color a canteros y jardines."
+cuidados: "Sol pleno; riego regular sin encharcar; poda anual."
+precio:
+destacado: false
