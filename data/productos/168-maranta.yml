@@ -1,0 +1,9 @@
+id: 168
+nombre: "Maranta"
+nombre_cientifico: "Maranta leuconeura"
+categoria: "interior"
+descripcion: "Planta compacta de hojas ornamentales con nervaduras de colores."
+cuidados: "Luz indirecta y humedad; riego regular con agua sin exceso de sales."
+precio: 19000
+destacado: false
+foto: "https://commons.wikimedia.org/wiki/Special:FilePath/Maranta%20leuconeura?width=900"
