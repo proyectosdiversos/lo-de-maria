@@ -1,0 +1,9 @@
+id: 176
+nombre: "Ave del paraíso"
+nombre_cientifico: "Strelitzia reginae"
+categoria: "exterior"
+descripcion: "Planta ornamental de hojas grandes y flores exóticas anaranjadas."
+cuidados: "Sol o media sombra luminosa; riego regular en época cálida."
+precio: 42000
+destacado: false
+foto: "https://commons.wikimedia.org/wiki/Special:FilePath/Strelitzia%20reginae?width=900"
