@@ -1,0 +1,8 @@
+id: 215
+nombre: "Níspero"
+nombre_cientifico: "Eriobotrya japonica"
+categoria: "arboles"
+descripcion: "Árbol frutal perenne de copa redondeada, apto para jardines domésticos."
+cuidados: "Sol; suelo fértil y drenado; riego regular durante el establecimiento."
+precio:
+destacado: false
