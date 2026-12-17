@@ -1,0 +1,8 @@
+id: 108
+nombre: "Hibisco"
+nombre_cientifico: "Hibiscus rosa-sinensis"
+categoria: "exterior"
+descripcion: "Arbusto tropical de flores grandes y vistosas, protagonista de patios y terrazas cálidas."
+cuidados: "Sol o media sombra luminosa; riego regular."
+precio:
+destacado: false
