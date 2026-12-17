@@ -1,0 +1,9 @@
+id: 179
+nombre: "Nandina"
+nombre_cientifico: "Nandina domestica"
+categoria: "exterior"
+descripcion: "Arbusto ornamental de follaje cambiante y frutos rojos decorativos."
+cuidados: "Sol suave o media sombra; riego moderado."
+precio: 24000
+destacado: false
+foto: "https://commons.wikimedia.org/wiki/Special:FilePath/Nandina%20domestica?width=900"
