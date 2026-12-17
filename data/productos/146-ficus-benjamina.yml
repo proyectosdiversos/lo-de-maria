@@ -1,0 +1,8 @@
+id: 146
+nombre: "Ficus benjamina"
+nombre_cientifico: "Ficus benjamina"
+categoria: "arboles"
+descripcion: "Árbol ornamental de follaje perenne y copa frondosa. Se cultiva en macetones o jardines amplios; sus raíces pueden ser muy expansivas, por lo que no se recomienda junto a veredas, cañerías o construcciones."
+cuidados: "Luz abundante; proteger de heladas y corrientes frías. Riego moderado, dejando secar parcialmente la superficie del sustrato."
+precio:
+destacado: false
