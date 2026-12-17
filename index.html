@@ -82,6 +82,7 @@ nav a:hover::after{width:100%}
 .card{background:#fff;border-radius:14px;overflow:hidden;transition:.4s;border:1px solid rgba(15,46,32,.06);position:relative}
 .card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(15,46,32,.12)}
 .card-img{height:300px;position:relative;overflow:hidden;background:var(--arena)}
+.no-photo{height:100%;display:grid;place-items:center;background:linear-gradient(145deg,#e7eddf,#c8d8c5);color:var(--verde);font-size:3.5rem}
 .card-img img{transition:.6s}
 .card:hover .card-img img{transform:scale(1.05)}
 .card-tag{position:absolute;top:1rem;left:1rem;background:rgba(255,255,255,.95);padding:.35rem .8rem;font-size:.6rem;letter-spacing:.2em;color:var(--verde);border-radius:999px;font-weight:500}
@@ -259,13 +260,14 @@ function parseYAML(text){
   const lines=text.split('\n');
   let currentKey='';
   let currentVal='';
+  const clean=v=>v.trim().replace(/^\"(.*)\"$/,'$1');
   let inMultiline=false;
   for(let line of lines){
     if(inMultiline){
       if(line.startsWith('  ')||line.startsWith('\t')){
         currentVal+='\n'+line.trim();
       }else{
-        obj[currentKey]=currentVal.trim();
+        obj[currentKey]=clean(currentVal);
         inMultiline=false;
       }
       continue;
@@ -294,7 +296,7 @@ function R(){
   const so={feat:(a,b)=>((b.destacado?1:0)-(a.destacado?1:0)),"price-asc":(a,b)=>a.precio-b.precio,"price-desc":(a,b)=>b.precio-a.precio,name:(a,b)=>a.nombre.localeCompare(b.nombre)};
   it.sort(so[document.getElementById("sort").value]);
   document.getElementById("count").textContent=it.length+" producto"+(it.length!==1?"s":"");
-  document.getElementById("grid").innerHTML=it.map(p=>`<div class="card"><div class="card-img"><span class="card-tag">${CL[p.categoria]||p.categoria.toUpperCase()}</span>${p.destacado?'<span class="card-destacado">DESTACADO</span>':''}<img src="${p.foto||'https://via.placeholder.com/300x300?text=Sin+foto'}" alt="${p.nombre}" loading="lazy"></div><div class="card-body"><h3>${p.nombre}</h3><div class="sci">${p.nombre_cientifico||''}</div><p class="desc">${p.descripcion||''}</p><div class="card-foot"><span class="price">${m(p.precio)}</span><button class="add" onclick="add(${p.id})">Agregar</button></div></div></div>`).join("");
+  document.getElementById("grid").innerHTML=it.map(p=>`<div class="card"><div class="card-img"><span class="card-tag">${CL[p.categoria]||p.categoria.toUpperCase()}</span>${p.destacado?'<span class="card-destacado">DESTACADO</span>':''}${p.foto?`<img src="${p.foto}" alt="${p.nombre}" loading="lazy">`:'<div class="no-photo" aria-label="Fotografía próximamente">🌿</div>'}</div><div class="card-body"><h3>${p.nombre}</h3><div class="sci">${p.nombre_cientifico||''}</div><p class="desc">${p.descripcion||''}</p><div class="card-foot"><span class="price">${p.precio?m(p.precio):'Consultar'}</span>${p.precio?`<button class="add" onclick="add(${p.id})">Agregar</button>`:'<button class="add" disabled>Consultar stock</button>'}</div></div></div>`).join("");
 }
 function go(c){ac=c;document.querySelectorAll(".filtro").forEach(f=>f.classList.toggle("act",f.dataset.c===c));R();document.getElementById("catalogo").scrollIntoView({behavior:"smooth"});}
 document.getElementById("search").addEventListener("input",R);
@@ -302,7 +304,7 @@ document.getElementById("sort").addEventListener("change",R);
 document.getElementById("filtros").addEventListener("click",e=>{const b=e.target.closest(".filtro");if(!b)return;ac=b.dataset.c;document.querySelectorAll(".filtro").forEach(f=>f.classList.toggle("act",f===b));R();});
 
 let cart=[];
-function add(id){const p=P.find(x=>x.id===id);const l=cart.find(x=>x.id===id);l?l.q++:cart.push({id:p.id,n:p.nombre,p:p.precio,q:1});save();openD();}
+function add(id){const p=P.find(x=>x.id===id);if(!p||!p.precio)return;const l=cart.find(x=>x.id===id);l?l.q++:cart.push({id:p.id,n:p.nombre,p:p.precio,q:1});save();openD();}
 function save(){localStorage.setItem("lm",JSON.stringify(cart));draw();}
 function draw(){document.getElementById("c").textContent=cart.reduce((s,i)=>s+i.q,0);document.getElementById("t").textContent=m(cart.reduce((s,i)=>s+i.p*i.q,0));document.getElementById("items").innerHTML=cart.length?cart.map(i=>`<div class="item"><span>${i.n} <span class="qty">×${i.q}</span></span><span>${m(i.p*i.q)}<button class="rm" onclick="rm(${i.id})">✕</button></span></div>`).join(""):`<p class="empty">Tu bolsa está vacía 🌿</p>`;}
 function rm(id){cart=cart.filter(x=>x.id!==id);save();}
