@@ -1,0 +1,8 @@
+id: 127
+nombre: "Copete"
+nombre_cientifico: "Tagetes erecta"
+categoria: "exterior"
+descripcion: "Flor anual de tonos amarillos y anaranjados, muy vistosa para canteros y macetas de temporada."
+cuidados: "Sol pleno; riego regular sin encharcar."
+precio:
+destacado: false
