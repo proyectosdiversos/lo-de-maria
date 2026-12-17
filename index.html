@@ -564,7 +564,7 @@ async function cargarProductos(){
     // Leer el inventario completo sin duplicar páginas. Reintentar fichas que fallen
     // y no ocultar productos por un error transitorio de red.
     for(let i=0;i<ymlFiles.length;i+=15){
-      const batch=await Promise.all(ymlFiles.slice(i,i+15).map(async file=>{
+      const batch=await Promise.allSettled(ymlFiles.slice(i,i+15).map(async file=>{
         const urls=[file.download_url,'https://raw.githubusercontent.com/proyectosdiversos/lo-de-maria/main/data/productos/'+encodeURIComponent(file.name)];
         let lastError=null;
         for(const url of urls){
@@ -582,10 +582,11 @@ async function cargarProductos(){
       }));
       for(let j=0;j<batch.length;j++){
         if(batch[j].status==='fulfilled')productos.push(batch[j].value);
-        else fallidas.push(batch[j].reason?.message||'Ficha no disponible');
+        else fallidas.push(ymlFiles[i+j].name+': '+(batch[j].reason?.message||'Ficha no disponible'));
       }
     }
-    if(fallidas.length)throw new Error('No se pudieron recuperar '+fallidas.length+' fichas: '+fallidas.slice(0,5).join('; '));
+    // Una ficha fallida no debe vaciar toda la tienda: mostrar las demás y dejar constancia del problema.
+    
     const unicos=new Map();
     productos.forEach(p=>unicos.set(p.id,p));
     if(!unicos.size)throw new Error('No se pudo cargar ninguna ficha del catálogo');
@@ -606,6 +607,7 @@ async function cargarProductos(){
     };
     P=[...unicos.values()].map(p=>({...p,precio:p.precio||preciosOrientativos[p.id]||0}));
     R();
+    if(fallidas.length){document.getElementById('count').textContent=P.length+' productos cargados · '+fallidas.length+' fichas pendientes de recuperar';console.error('Fichas pendientes:',fallidas);}
   }catch(e){
     console.error('Error cargando productos:',e);
     document.getElementById('grid').innerHTML='<p class="loading">Error al cargar productos. Recargá la página.</p>';
