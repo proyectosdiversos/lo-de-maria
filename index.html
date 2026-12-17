@@ -1,0 +1,276 @@
+<!DOCTYPE html><html lang="es"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Lo de María · Vivero en Escobar. Plantas de interior, exterior, árboles, semillas y macetas. Pagá con Mercado Pago o transferencia y retirá en el vivero.">
+<title>Lo de María · Vivero en Escobar</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--verde:#0f2e20;--verde-m:#2d5a42;--verde-c:#5a8a6f;--crema:#f5f1e8;--arena:#e8e2d3;--tinta:#1a1a1a;--serif:'Fraunces',Georgia,serif;--sans:'Inter',system-ui,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--crema);color:var(--tinta);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;line-height:1.05}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.top{background:var(--verde);color:#a8c4b3;text-align:center;font-size:.68rem;letter-spacing:.3em;padding:.7rem 1rem}
+header{display:flex;align-items:center;justify-content:space-between;padding:1.2rem 4%;background:var(--crema);border-bottom:1px solid rgba(15,46,32,.08);position:sticky;top:0;z-index:40;backdrop-filter:blur(10px)}
+.brand{display:flex;align-items:center;gap:.8rem}
+.logo{width:46px;height:46px;border:1.5px solid var(--verde);border-radius:50%;display:grid;place-items:center;background:#fff;font-size:1.3rem}
+.brand-name{font-family:var(--serif);font-size:1.5rem;color:var(--verde);font-weight:500}
+.brand-sub{font-size:.6rem;letter-spacing:.28em;color:var(--verde-c);display:block;margin-top:-2px}
+nav{display:flex;gap:2.2rem;font-size:.88rem}
+nav a{color:var(--tinta);position:relative}
+nav a:hover{color:var(--verde-m)}
+nav a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--verde);transition:.3s}
+nav a:hover::after{width:100%}
+.cart{border:1px solid var(--verde);background:transparent;color:var(--verde);border-radius:999px;padding:.55rem 1.1rem;font-size:.85rem;cursor:pointer;display:flex;gap:.6rem;align-items:center;font-family:var(--sans);transition:.2s}
+.cart:hover{background:var(--verde);color:var(--crema)}
+.cart span{background:var(--verde);color:var(--crema);border-radius:50%;width:20px;height:20px;display:grid;place-items:center;font-size:.7rem;font-weight:500}
+.cart:hover span{background:var(--crema);color:var(--verde)}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;min-height:82vh}
+.hero-left{background:var(--verde);color:var(--crema);padding:5rem 7%;display:flex;flex-direction:column;justify-content:center}
+.eyebrow{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:#8fb99e;margin-bottom:1.5rem}
+.hero h1{font-size:clamp(2.6rem,5vw,4.4rem);font-weight:300;letter-spacing:-.03em;margin-bottom:1.6rem}
+.hero h1 em{font-style:italic;color:#a8d4b8}
+.hero p{max-width:42ch;color:#c5d9cf;font-size:1.02rem;margin-bottom:2rem}
+.btn{display:inline-flex;align-items:center;gap:.7rem;background:var(--crema);color:var(--verde);border:none;border-radius:999px;padding:1rem 1.8rem;font-family:var(--sans);font-size:.9rem;font-weight:500;cursor:pointer;transition:.3s;width:max-content}
+.btn:hover{background:#fff;transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.hero-feat{display:flex;gap:1.6rem;margin-top:2.5rem;flex-wrap:wrap}
+.hero-feat span{font-size:.78rem;color:#8fb99e}
+.hero-feat span::before{content:'◆';margin-right:.5rem;font-size:.5rem}
+.hero-right{position:relative}
+.hero-tag{position:absolute;bottom:2rem;right:2rem;color:#fff;text-align:right;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.hero-tag small{font-size:.62rem;letter-spacing:.3em;display:block}
+.hero-tag strong{font-family:var(--serif);font-size:1.25rem;font-style:italic}
+.cats{display:grid;grid-template-columns:repeat(5,1fr);background:var(--arena)}
+.cat{padding:2.3rem 1.8rem;border-right:1px solid rgba(15,46,32,.08);cursor:pointer;transition:.3s}
+.cat:last-child{border:none}
+.cat:hover{background:var(--crema)}
+.cat-num{font-size:.7rem;color:var(--verde-c);margin-bottom:.7rem}
+.cat h3{font-size:1.25rem;color:var(--verde)}
+.cat p{font-size:.8rem;color:var(--verde-c)}
+.steps{padding:6rem 8%;display:grid;grid-template-columns:repeat(3,1fr);gap:3.5rem}
+.step-num{font-family:var(--serif);font-size:2.8rem;color:var(--verde);font-weight:300;margin-bottom:1rem}
+.step h3{font-size:1.7rem;color:var(--verde);margin-bottom:.8rem}
+.step p{color:var(--verde-c);font-size:.93rem}
+.galeria{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.galeria figure{position:relative;height:340px;overflow:hidden}
+.galeria img{transition:.6s}
+.galeria figure:hover img{transform:scale(1.06)}
+.galeria figcaption{position:absolute;left:1rem;bottom:1rem;color:#fff;font-size:.8rem;text-shadow:0 2px 8px rgba(0,0,0,.6);letter-spacing:.05em}
+.mapa{display:grid;grid-template-columns:1fr 1.3fr;background:var(--arena);align-items:stretch}
+.mapa-info{padding:5rem 7%}
+.mapa-info h2{font-size:clamp(2rem,3.5vw,3rem);color:var(--verde);margin:1rem 0 1.2rem;font-weight:300}
+.mapa-info p{color:var(--verde-c);margin-bottom:.8rem}
+.mapa-info .addr{color:var(--tinta);margin-top:1.5rem}
+.mapa-info .btn{margin-top:1.5rem;background:var(--verde);color:var(--crema)}
+.mapa-embed{min-height:420px}
+.mapa-embed iframe{width:100%;height:100%;border:0;min-height:420px}
+.catalogo{padding:5rem 6%}
+.cat-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:2.5rem;flex-wrap:wrap;gap:2rem}
+.cat-head h2{font-size:clamp(1.9rem,3.5vw,3rem);color:var(--verde);font-weight:300}
+.cat-head p{max-width:36ch;color:var(--verde-c)}
+.tools{display:grid;grid-template-columns:1fr auto;gap:1rem;margin-bottom:1.5rem}
+.search{padding:1rem 1.3rem;border:1px solid rgba(15,46,32,.15);border-radius:999px;background:#fff;font-family:var(--sans);font-size:.9rem;outline:none}
+.search:focus{border-color:var(--verde)}
+.sort{padding:1rem 1.5rem;border:1px solid rgba(15,46,32,.15);border-radius:999px;background:#fff;font-family:var(--sans);font-size:.9rem;cursor:pointer}
+.filtros{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.filtro{border:1px solid rgba(15,46,32,.2);background:transparent;border-radius:999px;padding:.55rem 1.2rem;font-family:var(--sans);font-size:.82rem;cursor:pointer;color:var(--tinta);transition:.2s}
+.filtro.act{background:var(--verde);color:var(--crema);border-color:var(--verde)}
+.count{font-size:.8rem;color:var(--verde-c);margin-bottom:1.8rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:2rem}
+.card{background:#fff;border-radius:14px;overflow:hidden;transition:.4s;border:1px solid rgba(15,46,32,.06)}
+.card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(15,46,32,.12)}
+.card-img{height:300px;position:relative;overflow:hidden}
+.card-img img{transition:.6s}
+.card:hover .card-img img{transform:scale(1.05)}
+.card-tag{position:absolute;top:1rem;left:1rem;background:rgba(255,255,255,.95);padding:.35rem .8rem;font-size:.6rem;letter-spacing:.2em;color:var(--verde);border-radius:999px;font-weight:500}
+.card-body{padding:1.4rem}
+.card-body h3{font-size:1.35rem;color:var(--verde)}
+.card-body .sci{font-family:var(--serif);font-style:italic;color:var(--verde-c);font-size:.85rem;margin:.2rem 0 .7rem}
+.card-body .desc{font-size:.86rem;color:var(--verde-c);line-height:1.6;margin-bottom:1.1rem;min-height:44px}
+.card-foot{display:flex;justify-content:space-between;align-items:center;padding-top:1rem;border-top:1px solid rgba(15,46,32,.08)}
+.price{font-family:var(--serif);font-size:1.25rem;color:var(--verde);font-weight:500}
+.add{border:1px solid var(--verde);background:transparent;color:var(--verde);border-radius:999px;padding:.55rem 1.2rem;font-family:var(--sans);font-size:.82rem;font-weight:500;cursor:pointer;transition:.2s}
+.add:hover{background:var(--verde);color:var(--crema)}
+footer{background:var(--verde);color:#a8c4b3;padding:3.5rem 6% 2rem}
+.foot-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2.5rem;margin-bottom:2.5rem;padding-bottom:2.5rem;border-bottom:1px solid rgba(168,196,179,.15)}
+.foot-top h4{font-family:var(--serif);color:var(--crema);font-size:1.5rem;margin-bottom:.5rem}
+.foot-top p{font-size:.85rem;max-width:30ch}
+.foot-bot{display:flex;justify-content:space-between;font-size:.75rem;color:#6b8f7c;flex-wrap:wrap;gap:1rem}
+.drawer{position:fixed;top:0;right:-420px;width:400px;max-width:92vw;height:100vh;background:var(--crema);box-shadow:-10px 0 40px rgba(0,0,0,.2);z-index:60;display:flex;flex-direction:column;transition:right .4s cubic-bezier(.4,0,.2,1)}
+.drawer.open{right:0}
+.drawer-head{padding:1.5rem;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(15,46,32,.1)}
+.drawer-head h3{font-family:var(--serif);color:var(--verde);font-size:1.4rem}
+.close{border:none;background:none;font-size:1.4rem;cursor:pointer;color:var(--verde)}
+.drawer-items{flex:1;overflow:auto;padding:1rem 1.5rem}
+.item{display:flex;justify-content:space-between;padding:1rem 0;border-bottom:1px dashed rgba(15,46,32,.15);font-size:.9rem}
+.item .qty{color:var(--verde-c);font-size:.8rem}
+.item .rm{border:none;background:none;color:#b4543f;cursor:pointer;margin-left:.5rem}
+.empty{text-align:center;color:var(--verde-c);padding:3rem 1rem;font-style:italic}
+.drawer-foot{padding:1.5rem;border-top:1px solid rgba(15,46,32,.1)}
+.total{display:flex;justify-content:space-between;font-size:1.1rem;margin-bottom:1rem}
+.total strong{font-family:var(--serif);color:var(--verde);font-size:1.4rem}
+.pay{font-size:.78rem;color:var(--verde-c);margin-bottom:1rem}
+.drawer-foot .btn{width:100%;justify-content:center;background:var(--verde);color:var(--crema)}
+.overlay{position:fixed;inset:0;background:rgba(15,46,32,.4);opacity:0;pointer-events:none;transition:.3s;z-index:55}
+.overlay.show{opacity:1;pointer-events:auto}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.hero-right{height:48vh}.cats{grid-template-columns:1fr 1fr}.steps,.mapa,.galeria{grid-template-columns:1fr}.galeria figure{height:240px}nav{display:none}.grid{grid-template-columns:1fr 1fr}.card-img{height:200px}}
+</style></head><body>
+
+<div class="top">VIVERO EN ESCOBAR · PLANTAS PARA CADA ESPACIO</div>
+<header>
+  <div class="brand"><div class="logo">🌱</div><div><span class="brand-name">Lo de María</span><span class="brand-sub">VIVERO · PLANTAS · ÁRBOLES</span></div></div>
+  <nav><a href="#catalogo">Catálogo</a><a href="#vivero">El vivero</a><a href="#mapa">Cómo llegar</a><a href="#contacto">Contacto</a></nav>
+  <button class="cart" onclick="openD()">Bolsa <span id="c">0</span></button>
+</header>
+
+<section class="hero">
+  <div class="hero-left">
+    <p class="eyebrow">Un vivero en Escobar</p>
+    <h1>Un jardín comienza<br>con una <em>elección</em>.</h1>
+    <p>En Escobar hay un vivero donde cada planta se elige con calma. Mirá el catálogo desde casa, pagá con Mercado Pago o transferencia y pasá a retirarlas.</p>
+    <button class="btn" onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">Explorar catálogo →</button>
+    <div class="hero-feat"><span>Asesoramiento personalizado</span><span>Mercado Pago o transferencia</span><span>Retiro en el vivero</span></div>
+  </div>
+  <div class="hero-right">
+    <!-- 👉 TU FOTO 2 (invernáculo con pasillo): reemplazá el src por img/invernaculo.jpg cuando la subas -->
+    <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1200&q=80" alt="Invernáculo Lo de María">
+    <div class="hero-tag"><small>ESCOBAR · BUENOS AIRES</small><strong>La naturaleza, cerca tuyo.</strong></div>
+  </div>
+</section>
+
+<section class="cats">
+  <div class="cat" onclick="go('interior')"><div class="cat-num">01</div><h3>Interior</h3><p>Verde para tu casa</p></div>
+  <div class="cat" onclick="go('exterior')"><div class="cat-num">02</div><h3>Exterior</h3><p>Color y vida al jardín</p></div>
+  <div class="cat" onclick="go('arboles')"><div class="cat-num">03</div><h3>Árboles</h3><p>Sombra para el futuro</p></div>
+  <div class="cat" onclick="go('semillas')"><div class="cat-num">04</div><h3>Semillas</h3><p>Todo empieza pequeño</p></div>
+  <div class="cat" onclick="go('macetas')"><div class="cat-num">05</div><h3>Macetas</h3><p>Lo que tu planta necesita</p></div>
+</section>
+
+<section class="steps" id="vivero">
+  <div class="step"><div class="step-num">01</div><h3>Elegí</h3><p>Armá tu bolsa con las plantas que te gusten, sin apuro. Te asesoramos por WhatsApp.</p></div>
+  <div class="step"><div class="step-num">02</div><h3>Pagá</h3><p>Con Mercado Pago o por transferencia, como te quede más cómodo. Sin costos ocultos.</p></div>
+  <div class="step"><div class="step-num">03</div><h3>Retirá</h3><p>Pasá por el vivero en Escobar y te entregamos tus plantas listas para llevar.</p></div>
+</section>
+
+<section class="galeria">
+  <figure>
+    <!-- 👉 TU FOTO 2: invernáculo -->
+    <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=800&q=80" alt="Invernáculo">
+    <figcaption>El invernáculo</figcaption>
+  </figure>
+  <figure>
+    <!-- 👉 TU FOTO 3: Ficus lyrata en macetas rojas -->
+    <img src="https://images.unsplash.com/photo-1612361615884-f6d2877eb849?w=800&q=80" alt="Ficus lyrata">
+    <figcaption>Ficus lyrata</figcaption>
+  </figure>
+  <figure>
+    <!-- 👉 TU FOTO 1: árboles jóvenes con tutores -->
+    <img src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=800&q=80" alt="Árboles del vivero">
+    <figcaption>Árboles del vivero</figcaption>
+  </figure>
+</section>
+
+<section class="mapa" id="mapa">
+  <div class="mapa-info">
+    <p class="eyebrow">Cómo llegar</p>
+    <h2>Te esperamos</h2>
+    <p>Sobre la Panamericana, a minutos de Escobar centro. Escribinos y coordinamos día y horario para retirar tu pedido.</p>
+    <p class="addr">📍 Panamericana km 54, Escobar, Buenos Aires<br>🕘 Lunes a sábados de 9 a 18 h</p>
+    <a class="btn" href="https://www.google.com/maps/place/Vivero+lo+de+Mary/@-34.3494648,-58.8123067,17z" target="_blank" rel="noopener">Abrir en Google Maps →</a>
+  </div>
+  <div class="mapa-embed">
+    <iframe src="https://maps.google.com/maps?q=-34.3494648,-58.8123067&z=17&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+</section>
+
+<section class="catalogo" id="catalogo">
+  <div class="cat-head">
+    <div><p class="eyebrow">Selección del vivero</p><h2>Encontrá tu próxima planta.</h2></div>
+    <p>Elegí desde casa y pasá a buscarlas. Si no ves lo que buscás, escribinos y te contamos qué hay.</p>
+  </div>
+  <div class="tools">
+    <input type="search" class="search" id="search" placeholder="Buscar plantas, árboles, semillas...">
+    <select class="sort" id="sort"><option value="feat">Destacados</option><option value="price-asc">Menor precio</option><option value="price-desc">Mayor precio</option><option value="name">Nombre A–Z</option></select>
+  </div>
+  <div class="filtros" id="filtros">
+    <button class="filtro act" data-c="todas">Todas</button>
+    <button class="filtro" data-c="interior">Interior</button>
+    <button class="filtro" data-c="exterior">Exterior</button>
+    <button class="filtro" data-c="arboles">Árboles</button>
+    <button class="filtro" data-c="semillas">Semillas</button>
+    <button class="filtro" data-c="macetas">Macetas</button>
+  </div>
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+</section>
+
+<footer id="contacto">
+  <div class="foot-top">
+    <div><h4>Lo de María</h4><p>Vivero familiar en Escobar. Cada planta cuenta una historia.</p></div>
+    <div><h4>Contacto</h4><p>📞 +54 11 1234-5678<br>✉️ hola@lodemaria.com.ar<br>📍 Panamericana km 54, Escobar</p></div>
+    <div><h4>Seguinos</h4><p>Instagram · Facebook · WhatsApp</p></div>
+  </div>
+  <div class="foot-bot"><span>© 2026 Lo de María</span><span>Hecho con 🌿 en Escobar</span></div>
+</footer>
+
+<div class="overlay" id="ov" onclick="closeD()"></div>
+<aside class="drawer" id="dr">
+  <div class="drawer-head"><h3>Tu bolsa</h3><button class="close" onclick="closeD()">✕</button></div>
+  <div class="drawer-items" id="items"><p class="empty">Tu bolsa está vacía 🌿</p></div>
+  <div class="drawer-foot">
+    <div class="total"><span>Total</span><strong id="t">$ 0</strong></div>
+    <p class="pay">Pagás con Mercado Pago o transferencia al coordinar el retiro.</p>
+    <button class="btn" onclick="alert('¡Gracias! Acá se conecta Mercado Pago.')">Finalizar pedido →</button>
+  </div>
+</aside>
+
+<script>
+const P=[
+{id:1,n:"Monstera deliciosa",s:"Monstera deliciosa",c:"interior",p:18500,feat:true,img:"https://images.unsplash.com/photo-1614594975525-e45190c55d0b?w=600&q=80",d:"Hojas grandes y fenestradas, protagonista de cualquier living luminoso."},
+{id:2,n:"Ficus lyrata",s:"Ficus lyrata",c:"interior",p:34700,feat:true,img:"https://images.unsplash.com/photo-1612361615884-f6d2877eb849?w=600&q=80",d:"El clásico de hoja de violín: grandes hojas brillantes en cualquier ambiente."}, // 👉 TU FOTO 3 → img/ficus.jpg
+{id:3,n:"Sansevieria",s:"Dracaena trifasciata",c:"interior",p:24500,feat:true,img:"https://images.unsplash.com/photo-1599598425947-320d3b66d086?w=600&q=80",d:"Resistente y de poco mantenimiento. Ideal para quienes empiezan."},
+{id:4,n:"Pothos dorado",s:"Epipremnum aureum",c:"interior",p:12900,img:"https://images.unsplash.com/photo-1596547610056-b44182f1b1d9?w=600&q=80",d:"Colgante, casi indestructible y perfecta para repisas altas."},
+{id:5,n:"Calathea",s:"Goeppertia orbifolia",c:"interior",p:26800,img:"https://images.unsplash.com/photo-1600411833196-7c1f6b1a8b90?w=600&q=80",d:"Hojas rayadas que se mueven con la luz. Ama la humedad."},
+{id:6,n:"Helecho Boston",s:"Nephrolepis exaltata",c:"interior",p:15400,img:"https://images.unsplash.com/photo-1597848212624-a19eb35e2651?w=600&q=80",d:"Plumaje verde para baños luminosos y macetas colgantes."},
+{id:7,n:"Lavanda",s:"Lavandula angustifolia",c:"exterior",p:13200,feat:true,img:"https://images.unsplash.com/photo-1468327768560-75b778cbb551?w=600&q=80",d:"Aroma, flores violetas y polinizadores al jardín."},
+{id:8,n:"Romero",s:"Salvia rosmarinus",c:"exterior",p:11500,img:"https://images.unsplash.com/photo-1515586000433-45406d8e6662?w=600&q=80",d:"Aromática mediterránea, resistente al sol pleno."},
+{id:9,n:"Geranio",s:"Pelargonium spp.",c:"exterior",p:9800,img:"https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80",d:"El clásico de balcones: florece casi todo el año."},
+{id:10,n:"Hortensia",s:"Hydrangea macrophylla",c:"exterior",p:22600,img:"https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=600&q=80",d:"Floraciones enormes en semisombra fresca."},
+{id:11,n:"Jazmín",s:"Jasminum officinale",c:"exterior",p:17300,img:"https://images.unsplash.com/photo-1589993389043-ec3508ae8d0a?w=600&q=80",d:"Perfume nocturno y floración blanca de primavera."},
+{id:12,n:"Tilo / Árboles de vivero",s:"Tilia cordata",c:"arboles",p:42000,feat:true,img:"https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=600&q=80",d:"Árboles jóvenes con tutor, listos para dar sombra. Como los del vivero."}, // 👉 TU FOTO 1 → img/arboles.jpg
+{id:13,n:"Jacarandá",s:"Jacaranda mimosifolia",c:"arboles",p:45000,img:"https://images.unsplash.com/photo-1542361345-89e58247f2d5?w=600&q=80",d:"Lila en primavera; sombra fresca para patios amplios."},
+{id:14,n:"Ceibo",s:"Erythrina crista-galli",c:"arboles",p:68000,img:"https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?w=600&q=80",d:"Nuestra flor nacional: rojo intenso y refugio de aves."},
+{id:15,n:"Limonero",s:"Citrus limon",c:"arboles",p:33500,img:"https://images.unsplash.com/photo-1590502593747-42a996133562?w=600&q=80",d:"Citrus en maceta o a tierra: aroma y fruta fresca."},
+{id:16,n:"Girasol",s:"Helianthus annuus",c:"semillas",p:4500,img:"https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&q=80",d:"Fáciles y rápidas: perfectas para sembrar con chicos."},
+{id:17,n:"Albahaca",s:"Ocimum basilicum",c:"semillas",p:3800,img:"https://images.unsplash.com/photo-1618375569909-3c8616cf7733?w=600&q=80",d:"Aromática de cocina, del plantín a la maceta."},
+{id:18,n:"Tomate cherry",s:"Solanum lycopersicum",c:"semillas",p:5200,img:"https://images.unsplash.com/photo-1592841200221-a6898f307baa?w=600&q=80",d:"El huerto casero empieza acá. Sol pleno y riego parejo."},
+{id:19,n:"Maceta de barro",s:"Terracota artesanal",c:"macetas",p:16000,img:"https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=600&q=80",d:"Porosa y clásica: respira con tu planta."},
+{id:20,n:"Sustrato universal",s:"Mezcla equilibrada 5L",c:"macetas",p:8700,img:"https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&q=80",d:"Listo para trasplantar interior y exterior."}
+];
+const CL={interior:"INTERIOR",exterior:"EXTERIOR",arboles:"ÁRBOLES",semillas:"SEMILLAS",macetas:"MACETAS"};
+const m=n=>"$ "+n.toLocaleString("es-AR");
+let ac="todas";
+function R(){
+  const q=document.getElementById("search").value.toLowerCase();
+  let it=P.filter(p=>(ac==="todas"||p.c===ac)&&(p.n+" "+p.s+" "+p.d).toLowerCase().includes(q));
+  const so={feat:(a,b)=>(b.feat?1:0)-(a.feat?1:0),"price-asc":(a,b)=>a.p-b.p,"price-desc":(a,b)=>b.p-a.p,name:(a,b)=>a.n.localeCompare(b.n)};
+  it.sort(so[document.getElementById("sort").value]);
+  document.getElementById("count").textContent=it.length+" producto"+(it.length!==1?"s":"");
+  document.getElementById("grid").innerHTML=it.map(p=>`<div class="card"><div class="card-img"><span class="card-tag">${CL[p.c]}</span><img src="${p.img}" alt="${p.n}" loading="lazy"></div><div class="card-body"><h3>${p.n}</h3><div class="sci">${p.s}</div><p class="desc">${p.d}</p><div class="card-foot"><span class="price">${m(p.p)}</span><button class="add" onclick="add(${p.id})">Agregar</button></div></div></div>`).join("");
+}
+function go(c){ac=c;document.querySelectorAll(".filtro").forEach(f=>f.classList.toggle("act",f.dataset.c===c));R();document.getElementById("catalogo").scrollIntoView({behavior:"smooth"});}
+document.getElementById("search").addEventListener("input",R);
+document.getElementById("sort").addEventListener("change",R);
+document.getElementById("filtros").addEventListener("click",e=>{const b=e.target.closest(".filtro");if(!b)return;ac=b.dataset.c;document.querySelectorAll(".filtro").forEach(f=>f.classList.toggle("act",f===b));R();});
+R();
+let cart=[];
+function add(id){const p=P.find(x=>x.id===id);const l=cart.find(x=>x.id===id);l?l.q++:cart.push({id:p.id,n:p.n,p:p.p,q:1});save();openD();}
+function save(){localStorage.setItem("lm",JSON.stringify(cart));draw();}
+function draw(){document.getElementById("c").textContent=cart.reduce((s,i)=>s+i.q,0);document.getElementById("t").textContent=m(cart.reduce((s,i)=>s+i.p*i.q,0));document.getElementById("items").innerHTML=cart.length?cart.map(i=>`<div class="item"><span>${i.n} <span class="qty">×${i.q}</span></span><span>${m(i.p*i.q)}<button class="rm" onclick="rm(${i.id})">✕</button></span></div>`).join(""):`<p class="empty">Tu bolsa está vacía 🌿</p>`;}
+function rm(id){cart=cart.filter(x=>x.id!==id);save();}
+function openD(){dr.classList.add("open");ov.classList.add("show");}
+function closeD(){dr.classList.remove("open");ov.classList.remove("show");}
+draw();
+</script></body></html>
