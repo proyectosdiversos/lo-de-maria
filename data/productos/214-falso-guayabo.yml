@@ -1,0 +1,8 @@
+id: 214
+nombre: "Falso guayabo"
+nombre_cientifico: "Acca sellowiana"
+categoria: "arboles"
+descripcion: "Arbusto o arbolito perenne con flores llamativas y frutos comestibles."
+cuidados: "Sol pleno; suelo drenado; riego moderado una vez establecido."
+precio:
+destacado: false
