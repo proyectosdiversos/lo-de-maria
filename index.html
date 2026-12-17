@@ -121,11 +121,11 @@ footer{background:var(--verde);color:#a8c4b3;padding:3.5rem 6% 2rem}
 .whatsapp-float:hover{transform:scale(1.1)}
 .loading{text-align:center;padding:3rem;color:var(--verde-c);font-style:italic}
 @media(max-width:900px){.hero{grid-template-columns:1fr}.hero-right{height:48vh}.cats{grid-template-columns:1fr 1fr}.steps,.mapa,.galeria{grid-template-columns:1fr}.galeria figure{height:240px}nav{display:none}.grid{grid-template-columns:1fr 1fr}.card-img{height:200px}}
-</style></head><body>
+.about{display:grid;grid-template-columns:1.25fr .75fr;background:#f5f1e8;padding:6rem 8%;gap:5rem;align-items:center}.about-copy h2{font-size:clamp(2.2rem,4vw,3.7rem);color:var(--verde);font-weight:300;max-width:13ch;margin:0 0 1.5rem}.about-copy>p:not(.eyebrow){max-width:62ch;color:#557563;margin:.8rem 0;font-size:1rem}.about-note{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem}.about-note span{font-size:.66rem;letter-spacing:.15em;color:var(--verde);border-bottom:1px solid #a8b9a8;padding-bottom:.45rem}.about-side{background:var(--verde);color:var(--crema);padding:3rem;min-height:300px;display:flex;flex-direction:column;justify-content:center}.about-mark{font-family:var(--serif);font-size:5rem;line-height:.8;color:#a8d4b8}.about-side h3{font-size:2rem;line-height:1.15;margin:1rem 0}.about-side p{color:#a8c4b3;font-size:.85rem}.mapa-card{background:linear-gradient(135deg,#dce6d6,#a7c0a6);display:grid;place-items:center;padding:3rem;text-align:center}.mapa-card div{max-width:320px;color:var(--verde)}.mapa-card span{display:block;letter-spacing:.28em;font-size:.7rem;margin-bottom:1rem}.mapa-card strong{display:block;font:400 2.5rem/1.05 var(--serif)}.mapa-card p{margin-top:1rem;color:#365d45;font-size:.9rem}@media(max-width:900px){.about{grid-template-columns:1fr;padding:4rem 7%;gap:2rem}.about-side{min-height:230px}.mapa-card{min-height:280px}}</style></head><body>
 
 <div class="top">VIVERO EN ESCOBAR · PLANTAS PARA CADA ESPACIO</div>
 <header>
-  <div class="brand"><div class="logo" aria-label="Isotipo botánico Lo de María"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M24 37V20" stroke="#24543A" stroke-width="2.1" stroke-linecap="round"/><path d="M24 25C14 25 9 19 10 10c9-1 16 4 14 15Z" fill="#8FAF87" stroke="#24543A" stroke-width="1.5" stroke-linejoin="round"/><path d="M24 21C24 12 30 7 39 8c1 9-5 15-15 16" fill="#C4D5AE" stroke="#24543A" stroke-width="1.5" stroke-linejoin="round"/><path d="M17 39h14" stroke="#24543A" stroke-width="2" stroke-linecap="round"/><path d="M19 17l5 8M34 14l-10 9" stroke="#24543A" stroke-width="1.2" stroke-linecap="round"/></svg></div><div><span class="brand-name">Lo de María</span><span class="brand-sub">VIVERO · PLANTAS · ÁRBOLES</span></div></div>
+  <div class="brand"><div class="logo" aria-label="Isotipo botánico Lo de María"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="24" cy="24" r="21" stroke="#24543A" stroke-width="1.2" opacity=".45"/><path d="M24 38V22" stroke="#24543A" stroke-width="2" stroke-linecap="round"/><path d="M24 27C13 27 9 20 11 11c9-1 16 5 13 16Z" fill="#91B28A" stroke="#24543A" stroke-width="1.4"/><path d="M24 23C24 13 31 8 39 10c1 9-5 15-15 16Z" fill="#C7D8B7" stroke="#24543A" stroke-width="1.4"/><path d="M18 39h12" stroke="#24543A" stroke-width="1.8" stroke-linecap="round"/><path d="M17 17l7 10m10-12-10 11" stroke="#527A59" stroke-width="1.1" stroke-linecap="round"/></svg></div><div><span class="brand-name">Lo de María</span><span class="brand-sub">VIVERO · PLANTAS · ÁRBOLES</span></div></div>
   <nav><a href="#catalogo">Catálogo</a><a href="#vivero">El vivero</a><a href="#como-comprar">Cómo comprar</a><a href="#mapa">Cómo llegar</a><a href="#contacto">Contacto</a></nav>
   <button class="cart" onclick="openD()">Bolsa <span id="c">0</span></button>
 </header>
@@ -134,9 +134,9 @@ footer{background:var(--verde);color:#a8c4b3;padding:3.5rem 6% 2rem}
   <div class="hero-left">
     <p class="eyebrow">Un vivero en Escobar</p>
     <h1>Un jardín comienza<br>con una <em>elección</em>.</h1>
-    <p>En Escobar hay un vivero donde cada planta se elige con calma. Mirá el catálogo desde casa, pagá con Mercado Pago o transferencia y pasá a retirarlas.</p>
+    <p>Plantas, flores, árboles y todo lo que necesitás para llenar de vida tus espacios. Explorá el catálogo, elegí tus favoritos y consultanos para confirmar disponibilidad y coordinar tu compra.</p>
     <button class="btn" onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">Explorar catálogo →</button>
-    <div class="hero-feat"><span>Asesoramiento personalizado</span><span>Mercado Pago o transferencia</span><span>Retiro en el vivero</span></div>
+    <div class="hero-feat"><span>Variedad para cada espacio</span><span>Atención cercana</span><span>Consultá antes de visitar</span></div>
   </div>
   <div class="hero-right">
     <img src="img/invernaculo.png" alt="Invernáculo Lo de María">
@@ -154,39 +154,24 @@ footer{background:var(--verde);color:#a8c4b3;padding:3.5rem 6% 2rem}
 </section>
 
 <section class="steps" id="como-comprar">
-  <div class="step"><div class="step-num">01</div><h3>Elegí</h3><p>Armá tu bolsa con las plantas que te gusten, sin apuro. Te asesoramos por WhatsApp.</p></div>
-  <div class="step"><div class="step-num">02</div><h3>Pagá</h3><p>Con Mercado Pago o por transferencia, como te quede más cómodo. Sin costos ocultos.</p></div>
-  <div class="step"><div class="step-num">03</div><h3>Retirá</h3><p>Pasá por el vivero en Escobar y te entregamos tus plantas listas para llevar.</p></div>
+  <div class="step"><div class="step-num">01</div><h3>Explorá</h3><p>Recorré las categorías y elegí las plantas, macetas o productos que te interesan.</p></div>
+  <div class="step"><div class="step-num">02</div><h3>Consultá</h3><p>Antes de confirmar, verificá precio, tamaño y disponibilidad. Así te damos la información actualizada.</p></div>
+  <div class="step"><div class="step-num">03</div><h3>Coordiná</h3><p>Confirmá la forma de pago, el día y el horario de retiro con el vivero.</p></div>
 </section>
 
-<section class="catalogo" id="vivero" style="background:var(--arena)"><div class="cat-head"><div><p class="eyebrow">Lo de María</p><h2>Un vivero para hacer crecer tus ideas.</h2></div><p>Plantas de interior y exterior, árboles, flores, semillas, macetas y sustratos. Consultá disponibilidad antes de venir.</p></div></section>
+<section class="about" id="vivero"><div class="about-copy"><p class="eyebrow">Conocé Lo de María</p><h2>Un lugar para conectar con lo verde.</h2><p>En Lo de María reunimos opciones para acompañar cada rincón: desde una planta para interiores hasta árboles, flores, semillas y elementos para tu jardín.</p><p>Queremos que encuentres lo que buscás y que cada elección llegue al espacio donde pueda crecer. Si necesitás orientación, consultanos por disponibilidad y cuidados.</p><div class="about-note"><span>PLANTAS · FLORES · ÁRBOLES</span><span>TIERRA · SEMILLAS · MACETAS</span></div></div><div class="about-side"><div class="about-mark">“</div><h3>Un poquito más de naturaleza, todos los días.</h3><p>Lo de María · Vivero en Escobar, Buenos Aires.</p></div></section>
 
-<section class="galeria">
-  <figure>
-    <img src="img/invernaculo.png" alt="Invernáculo">
-    <figcaption>El invernáculo</figcaption>
-  </figure>
-  <figure>
-    <img src="img/ficus.png" alt="Ficus">
-    <figcaption>Ficus lyrata</figcaption>
-  </figure>
-  <figure>
-    <img src="img/arboles.png" alt="Árboles del vivero">
-    <figcaption>Árboles del vivero</figcaption>
-  </figure>
-</section>
+<section class="galeria" aria-label="Galería de plantas"><figure><img src="img/invernaculo.png" alt="Imagen ilustrativa de un espacio de vivero"><figcaption>Un espacio para inspirarte</figcaption></figure><figure><img src="img/ficus.png" alt="Ficus de interior"><figcaption>Verde para tus ambientes</figcaption></figure><figure><img src="img/arboles.png" alt="Árboles y plantas de exterior"><figcaption>Vida para tu jardín</figcaption></figure></section>
 
 <section class="mapa" id="mapa">
   <div class="mapa-info">
-    <p class="eyebrow">Cómo llegar</p>
-    <h2>Te esperamos</h2>
-    <p>Sobre la Panamericana, a minutos de Escobar centro. Escribinos y coordinamos día y horario para retirar tu pedido.</p>
-    <p class="addr">📍 Panamericana km 54, Escobar, Buenos Aires<br>🕘 Lunes a sábados de 9 a 18 h</p>
-    <a class="btn" href="https://www.google.com/maps/place/Vivero+lo+de+Mary/@-34.3494648,-58.8123067,17z" target="_blank" rel="noopener">Abrir en Google Maps →</a>
+    <p class="eyebrow">Dónde estamos</p>
+    <h2>Lo de María está en Escobar.</h2>
+    <p>Estamos en Escobar, provincia de Buenos Aires. Para evitar que vayas a una dirección incorrecta, confirmá ubicación, días y horarios de atención antes de acercarte.</p>
+    <p class="addr">📍 Escobar · Buenos Aires</p>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=vivero+Lo+de+Mar%C3%ADa+Escobar" target="_blank" rel="noopener">Buscar en Google Maps →</a>
   </div>
-  <div class="mapa-embed">
-    <iframe src="https://maps.google.com/maps?q=-34.3494648,-58.8123067&z=17&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-  </div>
+  <div class="mapa-embed mapa-card"><div><span>LO DE MARÍA</span><strong>Un vivero cerca de vos.</strong><p>Consultá la ubicación exacta antes de visitarnos.</p></div></div>
 </section>
 
 <section class="catalogo" id="catalogo">
@@ -214,13 +199,13 @@ footer{background:var(--verde);color:#a8c4b3;padding:3.5rem 6% 2rem}
 <footer id="contacto">
   <div class="foot-top">
     <div><h4>Lo de María</h4><p>Vivero familiar en Escobar. Cada planta cuenta una historia.</p></div>
-    <div><h4>Contacto</h4><p>📞 +54 11 1234-5678<br>✉️ hola@lodemaria.com.ar<br>📍 Panamericana km 54, Escobar</p></div>
-    <div><h4>Seguinos</h4><p>Instagram · Facebook · WhatsApp</p></div>
+    <div><h4>Contacto y visitas</h4><p>Para consultar disponibilidad, ubicación exacta y horarios, coordiná previamente con Lo de María.</p></div>
+    <div><h4>Redes</h4><p>Próximamente compartiremos nuestros canales oficiales.</p></div>
   </div>
   <div class="foot-bot"><span>© 2026 Lo de María</span><span>Hecho con 🌿 en Escobar</span></div>
 </footer>
 
-<a href="https://wa.me/5491112345678" class="whatsapp-float" target="_blank" rel="noopener" title="Chateá con nosotros">💬</a>
+
 
 <div class="overlay" id="ov" onclick="closeD()"></div>
 <aside class="drawer" id="dr">
@@ -228,8 +213,8 @@ footer{background:var(--verde);color:#a8c4b3;padding:3.5rem 6% 2rem}
   <div class="drawer-items" id="items"><p class="empty">Tu bolsa está vacía 🌿</p></div>
   <div class="drawer-foot">
     <div class="total"><span>Total</span><strong id="t">$ 0</strong></div>
-    <p class="pay">Pagás con Mercado Pago o transferencia al coordinar el retiro.</p>
-    <button class="btn" onclick="alert('¡Gracias! Acá se conecta Mercado Pago.')">Finalizar pedido →</button>
+    <p class="pay">La forma de pago y el retiro se confirman al coordinar el pedido.</p>
+    <button class="btn" onclick="alert('El pedido todavía no está conectado. Próximamente vas a poder enviarlo directamente al vivero.')">Finalizar pedido →</button>
   </div>
 </aside>
 
