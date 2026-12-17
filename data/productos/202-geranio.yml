@@ -1,0 +1,8 @@
+id: 202
+nombre: "Geranio"
+nombre_cientifico: "Pelargonium zonale"
+categoria: "exterior"
+descripcion: "Planta florífera muy popular para balcones, macetas y canteros soleados."
+cuidados: "Sol o media sombra; dejar secar la superficie entre riegos."
+precio:
+destacado: false
