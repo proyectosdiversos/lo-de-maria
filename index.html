@@ -274,7 +274,7 @@ function parseYAML(text){
     }
     const match=line.match(/^(\w[\w\s]*):\s*(.*)$/);
     if(match){
-      if(currentKey)obj[currentKey]=currentVal.trim();
+      if(currentKey)obj[currentKey]=clean(currentVal);
       currentKey=match[1].trim();
       currentVal=match[2].trim();
       if(currentVal==='|'){
