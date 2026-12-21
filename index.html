@@ -536,8 +536,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   <div class="drawer-items" id="items"><p class="empty">Tu bolsa está vacía 🌿</p></div>
   <div class="drawer-foot">
     <div class="total"><span>Total</span><strong id="t">$ 0</strong></div>
-    <p class="pay">La forma de pago y el retiro se confirman al coordinar el pedido.</p>
-    <button class="btn" onclick="alert('El pedido todavía no está conectado. Próximamente vas a poder enviarlo directamente al vivero.')">Finalizar pedido →</button>
+    <p class="pay">Pagás con Mercado Pago. El retiro se coordina con el vivero.</p>
+    <button class="btn" id="pagar" onclick="pagar()">Pagar con Mercado Pago →</button>
   </div>
 </aside>
 
@@ -574,6 +574,7 @@ async function cargarProductos(){
               if(!contentResp.ok)throw new Error('HTTP '+contentResp.status);
               const ficha=parseYAML(await contentResp.text());
               if(!ficha||!ficha.id||!ficha.nombre)throw new Error('Ficha sin ID o nombre');
+              ficha.archivo=file.name;
               return ficha;
             }catch(e){lastError=e;}
           }
@@ -731,6 +732,21 @@ function draw(){document.getElementById("c").textContent=cart.reduce((s,i)=>s+i.
 function rm(id){cart=cart.filter(x=>x.id!==id);save();}
 function openD(){document.getElementById("dr").classList.add("open");document.getElementById("ov").classList.add("show");}
 function closeD(){document.getElementById("dr").classList.remove("open");document.getElementById("ov").classList.remove("show");}
+async function pagar(){
+  if(!cart.length){alert('Tu bolsa está vacía.');return;}
+  if(!P.length){alert('Esperá que termine de cargar el catálogo.');return;}
+  const boton=document.getElementById('pagar');boton.disabled=true;
+  try{
+    const items=cart.map(i=>({archivo:(P.find(p=>p.id===i.id)||{}).archivo,cantidad:i.q}));
+    const r=await fetch('api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items})});
+    const d=await r.json();
+    if(!d.init_point)throw new Error(d.error);
+    location.href=d.init_point;
+  }catch(e){
+    alert(e.message&&!/JSON|fetch/i.test(e.message)?e.message:'El pago no está disponible en este momento.');
+    boton.disabled=false;
+  }
+}
 cargarProductos();
 draw();
 </script></body></html>

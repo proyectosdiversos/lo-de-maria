@@ -13,8 +13,18 @@
   <div class="card">
     <h1>🌿 ¡Gracias!</h1>
     <p>Tu pago fue aprobado. Pronto te contactaremos para coordinar la entrega de tus plantas.</p>
-    <a href="/lo-de-maria/">Volver a la tienda</a>
+    <a id="wa" href="https://wa.me/5491122551236">Enviar pedido por WhatsApp</a><br>
+    <a href="./">Volver a la tienda</a>
   </div>
-  <script>localStorage.removeItem('carrito_lo_de_maria');</script>
+  <script>
+    let bolsa=[];
+    try{bolsa=JSON.parse(localStorage.getItem('lm')||'[]');}catch(e){}
+    const pago=new URLSearchParams(location.search).get('payment_id');
+    let texto='Hola, hice un pedido en Lo de María.';
+    if(bolsa.length)texto+='\n'+bolsa.map(i=>i.q+' x '+i.n).join('\n');
+    if(pago)texto+='\nN.º de operación: '+pago;
+    document.getElementById('wa').href='https://wa.me/5491122551236?text='+encodeURIComponent(texto);
+    localStorage.removeItem('lm');
+  </script>
 </body>
 </html>
