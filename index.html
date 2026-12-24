@@ -25,6 +25,75 @@
 .cart-overlay{position:fixed;inset:0;background:#17271d99;z-index:60;opacity:0;pointer-events:none;transition:.25s}.cart-overlay.open{opacity:1;pointer-events:auto}.cart-drawer{position:fixed;z-index:61;right:0;top:0;width:min(420px,94vw);height:100dvh;background:#fff;transform:translateX(105%);transition:transform .3s;display:flex;flex-direction:column;box-shadow:-12px 0 40px #0002}.cart-drawer.open{transform:translateX(0)}.cart-head{padding:22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;color:var(--green);font:700 20px var(--display)}.cart-head button{border:0;background:none;font-size:28px;color:var(--green)}.cart-items{padding:14px 22px;overflow:auto;flex:1}.cart-line{padding:14px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;font-size:12px}.cart-line small{display:block;color:var(--muted);margin-top:4px}.cart-foot{padding:20px 22px;border-top:1px solid var(--line)}.cart-total{display:flex;justify-content:space-between;color:var(--green);margin-bottom:10px}.cart-foot p{font-size:11px;color:var(--muted);margin-bottom:14px}.cart-foot .primary{width:100%;justify-content:center}.empty-cart{padding:40px 10px;text-align:center;color:var(--muted);font-size:13px}
 @media(max-width:900px){.header{padding:0 4%;grid-template-columns:1fr auto}.nav{display:none}.hero-shell{min-height:430px}.hero-image{min-height:430px}.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.section{padding:55px 5%}}
 @media(max-width:640px){.announcement{font-size:8px;letter-spacing:.06em}.header{height:68px;padding:0 4%;grid-template-columns:1fr auto;gap:10px}.brand-mark{width:34px;height:34px;font-size:19px}.brand-name{font-size:19px}.brand-sub{font-size:7px}.search-link{display:none}.bag{padding:11px 12px;font-size:9px}.hero{padding:12px 3% 0}.hero-shell{grid-template-columns:1fr;border-radius:3px}.hero-copy{padding:42px 7% 35px}.hero h1{font-size:47px;margin:14px 0}.hero-copy p{font-size:12px}.hero-image{min-height:260px;height:68vw}.benefits{padding:19px 4%;gap:7px}.benefit{font-size:9px;gap:6px;justify-content:flex-start}.benefit-icon{width:29px;height:29px;font-size:14px}.benefit strong{font-size:10px}.section{padding:48px 4%}.section-head{display:block;margin-bottom:22px}.section-head p{margin-top:10px}.collections{grid-template-columns:1fr 1fr;gap:9px}.collection{height:185px}.collection:last-child{grid-column:1/-1;height:175px}.collection span{left:13px;bottom:13px;font-size:20px}.collection small{font-size:8px}.product-tools{display:block}.filters{margin-bottom:12px;gap:5px}.filter{padding:8px 9px;font-size:8px}.sort{width:100%}.catalog-search{max-width:100%;padding:12px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px}.product-info{padding:10px 1px 2px}.product h3{font-size:14px}.product-desc{font-size:10px}.price{font-size:12px}.add{padding:10px 7px;font-size:8px}.detail-overlay{padding:8px}.detail-panel{grid-template-columns:1fr;max-height:94dvh}.detail-photo{min-height:0;height:42vh;max-height:320px}.detail-copy{padding:21px}.detail-copy h2{font-size:25px}.story{grid-template-columns:1fr}.story-image{min-height:250px;height:62vw}.story-copy{padding:42px 7%}.story-copy h2{font-size:37px}.newsletter{padding:48px 7%}.footer{padding:38px 7% 18px}.footer-top{display:block}.footer-top>div+div{margin-top:22px}.footer-bottom{display:block;line-height:2.2}.cart-foot{padding:16px}}
+
+/* REDISEÑO VISUAL COMPLETO · LO DE MARÍA */
+:root{--green:#183d2b;--green2:#42634b;--sage:#e8eee7;--cream:#fbfaf6;--ink:#20271f;--terra:#b77a5b;--line:#e7e8df}
+body{background:#fff;font-family:"DM Sans",Arial,sans-serif}
+.announcement{background:#183d2b;letter-spacing:.15em;font-size:9px}
+.header{height:76px;max-width:none;padding:0 max(5%,calc((100% - 1360px)/2));box-shadow:0 3px 18px #1c34200a}
+.brand-mark{background:#183d2b;color:#fff;border-radius:2px;font-size:20px}
+.brand-name{font-family:"Playfair Display",Georgia,serif;font-size:25px;letter-spacing:-.04em}
+.nav{font-size:9px;letter-spacing:.13em}
+.bag{border-radius:0;background:#183d2b;padding:14px 20px}
+.hero{max-width:none;padding:0}
+.hero-shell{position:relative;display:flex;align-items:center;min-height:610px;border-radius:0;background:#203d2b;overflow:hidden}
+.hero-image{position:absolute;inset:0;min-height:0;height:100%;width:100%;z-index:0}
+.hero-image:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,35,22,.82) 0%,rgba(13,35,22,.55) 48%,rgba(13,35,22,.05) 100%)}
+.hero-image img{width:100%;height:100%;object-position:center 52%;filter:saturate(.86)}
+.hero-copy{position:relative;z-index:1;width:min(700px,65%);padding:85px 0 85px max(8%,calc((100% - 1240px)/2));align-items:flex-start}
+.hero .eyebrow{color:#d9e5d4;letter-spacing:.22em}
+.hero h1{color:#fff;font:500 clamp(52px,6.7vw,88px)/.99 "Playfair Display",Georgia,serif;letter-spacing:-.055em;margin:24px 0}
+.hero h1 em{color:#d7e5d1;font-style:italic}
+.hero-copy p{color:#f0f2eb;font-size:15px;max-width:430px;line-height:1.9}
+.primary{background:#e8eee3;color:#183d2b;border-radius:0;padding:17px 24px;letter-spacing:.13em}
+.primary:hover{background:#fff;color:#183d2b}
+.hero-label{display:none}
+.benefits{max-width:1240px;padding:30px 4%;border-bottom:1px solid var(--line)}
+.benefit-icon{background:#eff2ec;color:#42634b}
+.section{max-width:1360px;padding:76px 5%}
+.section-head h2{font:500 clamp(32px,3.5vw,48px)/1.1 "Playfair Display",Georgia,serif;letter-spacing:-.04em}
+.eyebrow{letter-spacing:.2em}
+.collections{gap:20px}
+.collection{height:300px;border-radius:0}
+.collection:after{background:linear-gradient(transparent,rgba(13,35,22,.72))}
+.collection span{font:500 27px "Playfair Display",Georgia,serif}
+.products{background:#f8f8f4}
+.products-inner{max-width:1240px}
+.product-tools{padding-top:6px}
+.filter{border-radius:0;letter-spacing:.12em}
+.filter.active,.filter:hover{background:#183d2b;border-color:#183d2b}
+.sort,.catalog-search{border-radius:0}
+.product-grid{gap:34px 22px}
+.product-photo{border-radius:0;aspect-ratio:4/4.7}
+.product-info{padding-top:15px}
+.product h3{font:500 18px/1.25 "Playfair Display",Georgia,serif;letter-spacing:-.02em}
+.product-cat{letter-spacing:.16em}
+.add{background:transparent;color:#183d2b;border:1px solid #183d2b;border-radius:0;letter-spacing:.12em}
+.add:hover{background:#183d2b;color:#fff}
+.detail-panel{border-radius:0}
+.detail-copy h2{font:500 34px "Playfair Display",Georgia,serif}
+.detail-close{border-radius:0}
+.story{max-width:none;background:#e9eee6}
+.story-copy h2{font:500 clamp(36px,4vw,52px)/1.05 "Playfair Display",Georgia,serif}
+.newsletter{background:#f8f8f4}
+.newsletter h2{font:500 38px "Playfair Display",Georgia,serif}
+.footer{background:#183d2b}
+@media(max-width:640px){
+.header{height:66px}
+.hero-shell{min-height:590px;display:flex;align-items:flex-end}
+.hero-image{height:100%;min-height:0}
+.hero-image:after{background:linear-gradient(0deg,rgba(13,35,22,.88),rgba(13,35,22,.1) 100%)}
+.hero-copy{width:100%;padding:55px 7% 48px}
+.hero h1{font-size:54px}
+.hero-copy p{font-size:13px}
+.benefits{grid-template-columns:1fr;padding:18px 7%;gap:14px}
+.benefit{justify-content:flex-start}
+.section{padding:52px 4%}
+.collection{height:190px}
+.product-grid{gap:22px 11px}
+.product h3{font-size:15px}
+.story-copy h2{font-size:39px}
+}
 </style>
 </head>
 <body>
