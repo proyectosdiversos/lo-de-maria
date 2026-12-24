@@ -1,0 +1,744 @@
+<!DOCTYPE html><html lang="es"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Lo de María · Vivero en Escobar. Plantas de interior, exterior, árboles, semillas y macetas.">
+<title>Lo de María · Vivero en Escobar</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--verde:#0f2e20;--verde-m:#2d5a42;--verde-c:#5a8a6f;--crema:#f5f1e8;--arena:#e8e2d3;--tinta:#1a1a1a;--serif:'Fraunces',Georgia,serif;--sans:'Inter',system-ui,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--crema);color:var(--tinta);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;line-height:1.05}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.top{background:var(--verde);color:#a8c4b3;text-align:center;font-size:.68rem;letter-spacing:.3em;padding:.7rem 1rem}
+header{display:flex;align-items:center;justify-content:space-between;padding:1.2rem 4%;background:var(--crema);border-bottom:1px solid rgba(15,46,32,.08);position:sticky;top:0;z-index:40;backdrop-filter:blur(10px)}
+.brand{display:flex;align-items:center;gap:.8rem}
+.logo{width:54px;height:54px;border:1.5px solid var(--verde);border-radius:18px;display:grid;place-items:center;background:linear-gradient(145deg,#fffdf7,#e6eddf);box-shadow:inset 0 0 0 4px rgba(15,46,32,.045);flex:none}.logo svg{width:38px;height:38px;display:block}
+.brand-name{font-family:var(--serif);font-size:1.5rem;color:var(--verde);font-weight:500}
+.brand-sub{font-size:.6rem;letter-spacing:.28em;color:var(--verde-c);display:block;margin-top:-2px}
+nav{display:flex;gap:2.2rem;font-size:.88rem}
+nav a{color:var(--tinta);position:relative}
+nav a:hover{color:var(--verde-m)}
+nav a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--verde);transition:.3s}
+nav a:hover::after{width:100%}
+.cart{border:1px solid var(--verde);background:transparent;color:var(--verde);border-radius:999px;padding:.55rem 1.1rem;font-size:.85rem;cursor:pointer;display:flex;gap:.6rem;align-items:center;font-family:var(--sans);transition:.2s}
+.cart:hover{background:var(--verde);color:var(--crema)}
+.cart span{background:var(--verde);color:var(--crema);border-radius:50%;width:20px;height:20px;display:grid;place-items:center;font-size:.7rem;font-weight:500}
+.cart:hover span{background:var(--crema);color:var(--verde)}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;min-height:82vh}
+.hero-left{background:var(--verde);color:var(--crema);padding:5rem 7%;display:flex;flex-direction:column;justify-content:center}
+.eyebrow{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:#8fb99e;margin-bottom:1.5rem}
+.hero h1{font-size:clamp(2.6rem,5vw,4.4rem);font-weight:300;letter-spacing:-.03em;margin-bottom:1.6rem}
+.hero h1 em{font-style:italic;color:#a8d4b8}
+.hero p{max-width:42ch;color:#c5d9cf;font-size:1.02rem;margin-bottom:2rem}
+.btn{display:inline-flex;align-items:center;gap:.7rem;background:var(--crema);color:var(--verde);border:none;border-radius:999px;padding:1rem 1.8rem;font-family:var(--sans);font-size:.9rem;font-weight:500;cursor:pointer;transition:.3s;width:max-content}
+.btn:hover{background:#fff;transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.hero-feat{display:flex;gap:1.6rem;margin-top:2.5rem;flex-wrap:wrap}
+.hero-feat span{font-size:.78rem;color:#8fb99e}
+.hero-feat span::before{content:'◆';margin-right:.5rem;font-size:.5rem}
+.hero-right{position:relative}
+.hero-tag{position:absolute;bottom:2rem;right:2rem;color:#fff;text-align:right;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.hero-tag small{font-size:.62rem;letter-spacing:.3em;display:block}
+.hero-tag strong{font-family:var(--serif);font-size:1.25rem;font-style:italic}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));background:var(--arena)}
+.cat{padding:2.3rem 1.8rem;border-right:1px solid rgba(15,46,32,.08);cursor:pointer;transition:.3s}
+.cat:last-child{border:none}
+.cat:hover{background:var(--crema)}
+.cat-num{font-size:.7rem;color:var(--verde-c);margin-bottom:.7rem}
+.cat h3{font-size:1.25rem;color:var(--verde)}
+.cat p{font-size:.8rem;color:var(--verde-c)}
+.steps{padding:6rem 8%;display:grid;grid-template-columns:repeat(3,1fr);gap:3.5rem}
+.step-num{font-family:var(--serif);font-size:2.8rem;color:var(--verde);font-weight:300;margin-bottom:1rem}
+.step h3{font-size:1.7rem;color:var(--verde);margin-bottom:.8rem}
+.step p{color:var(--verde-c);font-size:.93rem}
+.galeria{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.galeria figure{position:relative;height:340px;overflow:hidden}
+.galeria img{transition:.6s}
+.galeria figure:hover img{transform:scale(1.06)}
+.galeria figcaption{position:absolute;left:1rem;bottom:1rem;color:#fff;font-size:.8rem;text-shadow:0 2px 8px rgba(0,0,0,.6);letter-spacing:.05em}
+.mapa{display:grid;grid-template-columns:1fr 1.3fr;background:var(--arena);align-items:stretch}
+.mapa-info{padding:5rem 7%}
+.mapa-info h2{font-size:clamp(2rem,3.5vw,3rem);color:var(--verde);margin:1rem 0 1.2rem;font-weight:300}
+.mapa-info p{color:var(--verde-c);margin-bottom:.8rem}
+.mapa-info .addr{color:var(--tinta);margin-top:1.5rem}
+.mapa-info .btn{margin-top:1.5rem;background:var(--verde);color:var(--crema)}
+.mapa-embed{min-height:420px}
+.mapa-embed iframe{width:100%;height:100%;border:0;min-height:420px}
+.catalogo{padding:5rem 6%}
+.cat-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:2.5rem;flex-wrap:wrap;gap:2rem}
+.cat-head h2{font-size:clamp(1.9rem,3.5vw,3rem);color:var(--verde);font-weight:300}
+.cat-head p{max-width:36ch;color:var(--verde-c)}
+.tools{display:grid;grid-template-columns:1fr auto;gap:1rem;margin-bottom:1.5rem}
+.search{padding:1rem 1.3rem;border:1px solid rgba(15,46,32,.15);border-radius:999px;background:#fff;font-family:var(--sans);font-size:.9rem;outline:none}
+.search:focus{border-color:var(--verde)}
+.sort{padding:1rem 1.5rem;border:1px solid rgba(15,46,32,.15);border-radius:999px;background:#fff;font-family:var(--sans);font-size:.9rem;cursor:pointer}
+.filtros{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.filtro{border:1px solid rgba(15,46,32,.2);background:transparent;border-radius:999px;padding:.55rem 1.2rem;font-family:var(--sans);font-size:.82rem;cursor:pointer;color:var(--tinta);transition:.2s}
+.filtro.act{background:var(--verde);color:var(--crema);border-color:var(--verde)}
+.count{font-size:.8rem;color:var(--verde-c);margin-bottom:1.8rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:2rem}
+.card{background:#fff;border-radius:14px;overflow:hidden;transition:.4s;border:1px solid rgba(15,46,32,.06);position:relative}
+.card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(15,46,32,.12)}
+.card-img{height:300px;position:relative;overflow:hidden;background:var(--arena)}
+.no-photo{height:100%;display:grid;place-items:center;background:linear-gradient(145deg,#e7eddf,#c8d8c5);color:var(--verde);font-size:3.5rem}
+.card-img img{transition:.6s}
+.card:hover .card-img img{transform:scale(1.05)}
+.card-tag{position:absolute;top:1rem;left:1rem;background:rgba(255,255,255,.95);padding:.35rem .8rem;font-size:.6rem;letter-spacing:.2em;color:var(--verde);border-radius:999px;font-weight:500}
+.card-destacado{position:absolute;top:1rem;right:1rem;background:var(--verde);color:var(--crema);padding:.3rem .7rem;font-size:.6rem;letter-spacing:.15em;border-radius:999px;font-weight:500}
+.card-body{padding:1.4rem}
+.card-body h3{font-size:1.35rem;color:var(--verde)}
+.card-body .sci{font-family:var(--serif);font-style:italic;color:var(--verde-c);font-size:.85rem;margin:.2rem 0 .7rem}
+.card-body .desc{font-size:.86rem;color:var(--verde-c);line-height:1.6;margin-bottom:1.1rem;min-height:44px}
+.card-foot{display:flex;justify-content:space-between;align-items:center;padding-top:1rem;border-top:1px solid rgba(15,46,32,.08)}
+.price{font-family:var(--serif);font-size:1.25rem;color:var(--verde);font-weight:500}
+.add{border:1px solid var(--verde);background:transparent;color:var(--verde);border-radius:999px;padding:.55rem 1.2rem;font-family:var(--sans);font-size:.82rem;font-weight:500;cursor:pointer;transition:.2s}
+.add:hover{background:var(--verde);color:var(--crema)}.buy-row{display:flex;align-items:center;justify-content:space-between;gap:.65rem;margin-top:1rem;flex-wrap:wrap}.qty-picker{display:flex;align-items:center;border:1px solid rgba(15,46,32,.18);border-radius:999px;overflow:hidden;background:#fbfaf6}.qty-picker button{border:0;background:transparent;color:var(--verde);width:32px;height:34px;font-size:1.1rem;cursor:pointer}.qty-picker button:hover{background:var(--arena)}.qty-picker span{min-width:25px;text-align:center;font-size:.85rem;font-weight:600;color:var(--verde)}.add{white-space:nowrap}.item{display:grid;grid-template-columns:1fr auto;gap:.6rem;align-items:center}.item-name{font-weight:500;color:var(--verde)}.item-sub{font-size:.78rem;color:var(--verde-c)}.item-actions{display:flex;align-items:center;gap:.45rem}.item-actions button{border:1px solid rgba(15,46,32,.18);background:#fff;border-radius:50%;width:27px;height:27px;cursor:pointer;color:var(--verde)}.item-actions .rm{border:0;background:transparent;color:#b4543f;width:auto;height:auto}
+footer{background:var(--verde);color:#a8c4b3;padding:3.5rem 6% 2rem}
+.foot-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2.5rem;margin-bottom:2.5rem;padding-bottom:2.5rem;border-bottom:1px solid rgba(168,196,179,.15)}
+.foot-top h4{font-family:var(--serif);color:var(--crema);font-size:1.5rem;margin-bottom:.5rem}
+.foot-top p{font-size:.85rem;max-width:30ch}
+.foot-bot{display:flex;justify-content:space-between;font-size:.75rem;color:#6b8f7c;flex-wrap:wrap;gap:1rem}
+.drawer{position:fixed;top:0;right:-420px;width:400px;max-width:92vw;height:100vh;background:var(--crema);box-shadow:-10px 0 40px rgba(0,0,0,.2);z-index:60;display:flex;flex-direction:column;transition:right .4s cubic-bezier(.4,0,.2,1)}
+.drawer.open{right:0}
+.drawer-head{padding:1.5rem;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(15,46,32,.1)}
+.drawer-head h3{font-family:var(--serif);color:var(--verde);font-size:1.4rem}
+.close{border:none;background:none;font-size:1.4rem;cursor:pointer;color:var(--verde)}
+.drawer-items{flex:1;overflow:auto;padding:1rem 1.5rem}
+.item{display:flex;justify-content:space-between;padding:1rem 0;border-bottom:1px dashed rgba(15,46,32,.15);font-size:.9rem}
+.item .qty{color:var(--verde-c);font-size:.8rem}
+.item .rm{border:none;background:none;color:#b4543f;cursor:pointer;margin-left:.5rem}
+.empty{text-align:center;color:var(--verde-c);padding:3rem 1rem;font-style:italic}
+.drawer-foot{padding:1.5rem;border-top:1px solid rgba(15,46,32,.1)}
+.total{display:flex;justify-content:space-between;font-size:1.1rem;margin-bottom:1rem}
+.total strong{font-family:var(--serif);color:var(--verde);font-size:1.4rem}
+.pay{font-size:.78rem;color:var(--verde-c);margin-bottom:1rem}
+.drawer-foot .btn{width:100%;justify-content:center;background:var(--verde);color:var(--crema)}
+.overlay{position:fixed;inset:0;background:rgba(15,46,32,.4);opacity:0;pointer-events:none;transition:.3s;z-index:55}
+.overlay.show{opacity:1;pointer-events:auto}
+.whatsapp-float{position:fixed;bottom:2rem;right:2rem;background:#25D366;color:#fff;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-size:2rem;box-shadow:0 4px 20px rgba(37,211,102,.4);z-index:50;transition:.3s;text-decoration:none}
+.whatsapp-float:hover{transform:scale(1.1)}
+.loading{text-align:center;padding:3rem;color:var(--verde-c);font-style:italic}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.hero-right{height:48vh}.cats{grid-template-columns:1fr 1fr}.steps,.mapa,.galeria{grid-template-columns:1fr}.galeria figure{height:240px}nav{display:none}.grid{grid-template-columns:1fr 1fr}.card-img{height:200px}}
+.about{display:grid;grid-template-columns:1.25fr .75fr;background:#f5f1e8;padding:6rem 8%;gap:5rem;align-items:center}.about-copy h2{font-size:clamp(2.2rem,4vw,3.7rem);color:var(--verde);font-weight:300;max-width:13ch;margin:0 0 1.5rem}.about-copy>p:not(.eyebrow){max-width:62ch;color:#557563;margin:.8rem 0;font-size:1rem}.about-note{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem}.about-note span{font-size:.66rem;letter-spacing:.15em;color:var(--verde);border-bottom:1px solid #a8b9a8;padding-bottom:.45rem}.about-side{background:var(--verde);color:var(--crema);padding:3rem;min-height:300px;display:flex;flex-direction:column;justify-content:center}.about-mark{font-family:var(--serif);font-size:5rem;line-height:.8;color:#a8d4b8}.about-side h3{font-size:2rem;line-height:1.15;margin:1rem 0}.about-side p{color:#a8c4b3;font-size:.85rem}.mapa-card{background:linear-gradient(135deg,#dce6d6,#a7c0a6);display:grid;place-items:center;padding:3rem;text-align:center}.mapa-card div{max-width:320px;color:var(--verde)}.mapa-card span{display:block;letter-spacing:.28em;font-size:.7rem;margin-bottom:1rem}.mapa-card strong{display:block;font:400 2.5rem/1.05 var(--serif)}.mapa-card p{margin-top:1rem;color:#365d45;font-size:.9rem}@media(max-width:900px){.about{grid-template-columns:1fr;padding:4rem 7%;gap:2rem}.about-side{min-height:230px}.mapa-card{min-height:280px}}
+/* Ajustes responsive: catálogo y navegación móvil */
+@media (max-width: 640px) {
+  html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
+  header { padding: .75rem 4%; gap: .5rem; }
+  .brand { gap: .5rem; min-width: 0; }
+  .logo { width: 42px; height: 42px; border-radius: 14px; }
+  .logo svg { width: 30px; height: 30px; }
+  .brand-name { font-size: 1.2rem; white-space: nowrap; }
+  .brand-sub { font-size: .48rem; letter-spacing: .16em; white-space: nowrap; }
+  .cart { padding: .42rem .75rem; font-size: .78rem; gap: .4rem; flex: none; }
+  .cart span { width: 18px; height: 18px; }
+  .top { font-size: .56rem; letter-spacing: .16em; padding: .55rem .5rem; }
+  .hero { grid-template-columns: minmax(0,1fr); min-height: 0; }
+  .hero-left { padding: 3.2rem 7%; }
+  .hero h1 { font-size: clamp(2.35rem, 10vw, 3.2rem); }
+  .hero p { font-size: .94rem; }
+  .hero-right { height: 38vh; min-height: 230px; max-height: 340px; }
+  .hero-tag { right: 1rem; bottom: 1rem; }
+  .cats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .cat { padding: 1.35rem 1rem; }
+  .cat h3 { font-size: 1.08rem; }
+  .cat p { font-size: .73rem; }
+  .steps { grid-template-columns: minmax(0,1fr); gap: 2rem; padding: 3.5rem 7%; }
+  .step-num { font-size: 2.2rem; margin-bottom: .5rem; }
+  .step h3 { font-size: 1.45rem; }
+  .about { padding: 3.5rem 7%; gap: 1.5rem; }
+  .about-side { padding: 2rem; min-height: 210px; }
+  .about-mark { font-size: 3.7rem; }
+  .galeria { grid-template-columns: minmax(0,1fr); }
+  .galeria figure { height: 220px; }
+  .mapa { grid-template-columns: minmax(0,1fr); }
+  .mapa-info { padding: 3.5rem 7%; }
+  .mapa-embed { min-height: 230px; }
+  .mapa-card { min-height: 230px; padding: 2rem; }
+  .catalogo { padding: 3.5rem 4%; }
+  .cat-head { gap: .8rem; margin-bottom: 1.5rem; }
+  .cat-head h2 { font-size: clamp(1.8rem, 8vw, 2.5rem); }
+  .cat-head p { font-size: .86rem; }
+  .tools { grid-template-columns: minmax(0,1fr); gap: .65rem; }
+  .search, .sort { width: 100%; min-width: 0; padding: .85rem 1rem; }
+  .filtros { gap: .45rem; margin-bottom: 1.4rem; }
+  .filtro { padding: .48rem .8rem; font-size: .75rem; }
+  .count { margin-bottom: 1rem; }
+  .grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; width: 100%; }
+  .card { min-width: 0; border-radius: 11px; }
+  .card-img { height: auto; aspect-ratio: 4 / 5; min-height: 0; }
+  .card-tag { top: .5rem; left: .5rem; padding: .25rem .48rem; font-size: .49rem; letter-spacing: .08em; }
+  .card-destacado { top: .5rem; right: .5rem; padding: .22rem .42rem; font-size: .47rem; letter-spacing: .06em; }
+  .card-body { padding: .75rem; }
+  .card-body h3 { font-size: 1rem; line-height: 1.15; overflow-wrap: anywhere; }
+  .card-body .sci { font-size: .72rem; line-height: 1.25; }
+  .card-body .desc { font-size: .73rem; line-height: 1.4; margin: .45rem 0 .7rem; min-height: 0; }
+  .card-foot { padding-top: .65rem; }
+  .price { font-size: 1rem; }
+  .buy-row { display: flex; flex-direction: column; align-items: stretch; gap: .5rem; margin-top: .7rem; }
+  .qty-picker { align-self: center; }
+  .qty-picker button { width: 34px; height: 32px; }
+  .add { width: 100%; padding: .55rem .35rem; font-size: .72rem; white-space: normal; line-height: 1.25; }
+  .drawer { width: min(400px, 94vw); max-width: 94vw; }
+  .drawer-head, .drawer-foot { padding: 1rem; }
+  .drawer-items { padding: .7rem 1rem; }
+  .item { gap: .5rem; font-size: .8rem; }
+  .item-actions { gap: .3rem; }
+  .whatsapp-float { width: 50px; height: 50px; right: 1rem; bottom: 1rem; font-size: 1.6rem; }
+  footer { padding: 2.7rem 7% 1.5rem; }
+  .foot-top { gap: 1.5rem; margin-bottom: 1.5rem; padding-bottom: 1.5rem; }
+}
+@media (max-width: 380px) {
+  .grid { grid-template-columns: minmax(0,1fr); gap: 1rem; }
+  .card-img { aspect-ratio: 16 / 10; }
+  .card-body { padding: 1rem; }
+  .card-body h3 { font-size: 1.15rem; }
+  .card-body .desc { font-size: .82rem; }
+  .buy-row { flex-direction: row; align-items: center; }
+  .add { width: auto; flex: 1; }
+}
+
+
+/* Corrección integral de encuadre y adaptación: evitar desbordes en móvil/tablet */
+html, body { max-width:100%; overflow-x:clip; }
+body { min-width:320px; }
+main, section, header, footer, .hero, .catalogo, .mapa, .about { min-width:0; max-width:100%; }
+img, svg, video, iframe { max-width:100%; }
+button, input, select { max-width:100%; }
+.card, .card-body, .cat-head, .tools, .filtros, .buy-row { min-width:0; }
+@media (max-width: 900px) {
+  header { padding: .8rem 4%; gap: .75rem; }
+  nav { display:none; }
+  .hero { min-height:0; }
+  .hero-left { padding: clamp(2.5rem,7vw,4rem) 6%; }
+  .hero-right { min-height:260px; height:42vw; max-height:430px; }
+  .steps { grid-template-columns:repeat(2,minmax(0,1fr)); gap:2rem; }
+  .about { grid-template-columns:minmax(0,1fr); }
+  .mapa { grid-template-columns:minmax(0,1fr); }
+  .mapa-embed, .mapa-embed iframe { min-height:280px; }
+  .catalogo { padding-left:5%; padding-right:5%; }
+  .grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+  .card { min-width:0; }
+  .card-body { padding:1rem; }
+  .card-body h3, .card-body .desc { overflow-wrap:anywhere; }
+  .add { white-space:normal; }
+}
+@media (max-width: 640px) {
+  header { position:relative; flex-wrap:nowrap; padding:.7rem 3.5%; }
+  .brand { flex:1 1 auto; min-width:0; gap:.45rem; }
+  .logo { width:38px; height:38px; border-radius:12px; }
+  .logo svg { width:27px; height:27px; }
+  .brand-name { font-size:clamp(1rem,5vw,1.25rem); }
+  .brand-sub { font-size:.43rem; letter-spacing:.1em; }
+  .cart { flex:0 0 auto; padding:.42rem .62rem; font-size:.72rem; }
+  .top { letter-spacing:.08em; line-height:1.4; }
+  .hero { display:flex; flex-direction:column; }
+  .hero-left { width:100%; padding:2.8rem 6%; }
+  .hero h1 { font-size:clamp(2.2rem,9vw,3rem); overflow-wrap:normal; }
+  .hero-right { width:100%; height:62vw; min-height:220px; max-height:320px; }
+  .hero-tag { right:.8rem; bottom:.8rem; max-width:85%; }
+  .cats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .cat { min-width:0; padding:1.15rem .8rem; }
+  .cat h3 { overflow-wrap:anywhere; }
+  .steps { grid-template-columns:minmax(0,1fr); padding:3rem 6%; }
+  .about { padding:3rem 6%; }
+  .about-side { padding:1.6rem; }
+  .galeria { grid-template-columns:minmax(0,1fr); }
+  .galeria figure { height:220px; }
+  .mapa-info { padding:3rem 6%; }
+  .mapa-info .btn { width:100%; justify-content:center; text-align:center; }
+  .catalogo { padding:3rem 4%; }
+  .cat-head { display:block; }
+  .cat-head p { margin-top:1rem; }
+  .tools { display:grid; grid-template-columns:minmax(0,1fr); }
+  .search, .sort { width:100%; min-width:0; }
+  .grid { grid-template-columns:minmax(0,1fr); gap:1rem; }
+  .card-img { height:auto; aspect-ratio:16/10; }
+  .card-body { padding:1rem; }
+  .card-body h3 { font-size:1.2rem; }
+  .buy-row { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; }
+  .qty-picker { justify-self:start; }
+  .add { width:100%; min-width:0; padding:.65rem .5rem; font-size:.76rem; line-height:1.25; }
+  .drawer { width:min(400px,100vw); max-width:100vw; }
+  .drawer-head, .drawer-foot { padding:1rem; }
+  .drawer-items { padding:.7rem 1rem; }
+  .item { min-width:0; gap:.4rem; }
+  .item-name { overflow-wrap:anywhere; }
+  .item-actions { flex:0 0 auto; gap:.25rem; }
+  .whatsapp-float { right:.8rem; bottom:.8rem; width:48px; height:48px; }
+  footer { padding:2.5rem 6% 1.5rem; }
+  .foot-top, .foot-bot { display:flex; flex-direction:column; }
+}
+@media (max-width: 360px) {
+  .brand-sub { letter-spacing:.04em; }
+  .cart { padding:.38rem .48rem; }
+  .cats { grid-template-columns:minmax(0,1fr); }
+  .buy-row { grid-template-columns:minmax(0,1fr); }
+  .qty-picker { justify-self:center; }
+}
+
+
+/* Carrito: panel compacto y sin desbordes en teléfonos */
+.drawer {
+  box-sizing:border-box;
+  left:auto;
+  right:0;
+  width:min(400px, 100vw);
+  max-width:100vw;
+  height:100vh;
+  height:100dvh;
+  padding-bottom:env(safe-area-inset-bottom, 0px);
+  transform:translateX(105%);
+  transition:transform .32s ease;
+  overflow:hidden;
+}
+.drawer.open { right:0; transform:translateX(0); }
+.drawer-head, .drawer-items, .drawer-foot { box-sizing:border-box; min-width:0; width:100%; }
+.drawer-items { flex:1 1 auto; min-height:0; overflow-x:hidden; overflow-y:auto; }
+.item {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:.65rem;
+  width:100%;
+  min-width:0;
+}
+.item > div:first-child { min-width:0; }
+.item-name, .item-sub { min-width:0; overflow-wrap:anywhere; word-break:normal; }
+.item-actions { display:flex; flex:0 0 auto; align-items:center; justify-content:flex-end; gap:.3rem; white-space:nowrap; }
+.item-actions button {
+  flex:0 0 30px;
+  width:30px;
+  height:30px;
+  min-width:30px;
+  padding:0;
+  display:grid;
+  place-items:center;
+  font-size:1rem;
+}
+.item-actions .rm { flex:0 0 26px; width:26px; min-width:26px; }
+.drawer-foot { flex:0 0 auto; }
+.total { display:flex; align-items:baseline; justify-content:space-between; gap:.75rem; min-width:0; }
+.total span { flex:0 0 auto; }
+.total strong { min-width:0; max-width:75%; text-align:right; overflow-wrap:anywhere; word-break:break-word; }
+.pay { overflow-wrap:anywhere; }
+.drawer-foot .btn { box-sizing:border-box; display:flex; width:100%; max-width:100%; min-width:0; white-space:normal; text-align:center; }
+@media (max-width:420px) {
+  .drawer { width:100vw; max-width:100vw; }
+  .drawer-head { padding:1rem; }
+  .drawer-items { padding:.65rem .85rem; }
+  .drawer-foot { padding:.85rem 1rem calc(1rem + env(safe-area-inset-bottom, 0px)); }
+  .item { grid-template-columns:minmax(0,1fr) auto; gap:.4rem; padding:.85rem 0; }
+  .item-actions { gap:.2rem; }
+  .item-actions button { flex-basis:28px; width:28px; min-width:28px; height:28px; }
+  .item-actions .rm { flex-basis:24px; width:24px; min-width:24px; }
+  .total { align-items:flex-start; gap:.4rem; }
+  .total strong { font-size:1.2rem; max-width:72%; }
+  .drawer-foot .btn { padding:.85rem 1rem; }
+}
+
+
+/* Pulido visual: jerarquía editorial, aire y controles consistentes */
+:root{--verde:#173b2b;--verde-m:#315f45;--verde-c:#66836f;--crema:#f7f5ee;--arena:#eae8dc}
+body{background:#faf9f5}
+.top{font-size:.66rem;letter-spacing:.22em;background:#173b2b;padding:.58rem 1rem}
+header{padding:1rem 5%;box-shadow:0 5px 22px rgba(23,59,43,.045);background:rgba(250,249,245,.96)}
+.brand-name{font-size:1.62rem;letter-spacing:-.035em}
+.logo{border-radius:50%;background:#f1f4eb}
+nav{gap:1.7rem}
+nav a{text-decoration:none;font-weight:500;font-size:.82rem}
+.hero{min-height:min(760px,78vh)}
+.hero-left{padding:clamp(3rem,7vw,7rem)}
+.hero h1{max-width:11ch;font-size:clamp(3rem,5.4vw,5.2rem);line-height:.99}
+.hero p{font-size:1rem;line-height:1.8}
+.hero-right{min-height:520px;overflow:hidden}
+.hero-right:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,30,19,.28),transparent 42%);pointer-events:none}
+.hero-tag{z-index:1}
+.btn{min-height:48px;padding:.85rem 1.55rem}
+.cats{grid-template-columns:repeat(6,minmax(0,1fr))}
+.cat{padding:2rem 1.25rem;min-width:0}
+.cat h3{font-size:1.18rem}
+.cat p{line-height:1.5}
+.catalogo{padding:6rem max(5%,calc((100% - 1380px)/2))}
+.cat-head{margin-bottom:2rem}
+.search,.sort{min-height:48px;border-color:#dce2d8;box-shadow:0 2px 8px rgba(23,59,43,.025)}
+.filtro{padding:.62rem 1.15rem;font-weight:500}
+.filtro:hover{border-color:var(--verde);background:#edf1e9}
+.grid{grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:1.35rem}
+.card{border:1px solid #e9ebe4;border-radius:16px;box-shadow:0 4px 18px rgba(23,59,43,.045)}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(23,59,43,.11)}
+.card-img{height:auto;aspect-ratio:4/4.35;background:#edf0e8}
+.card-body{padding:1.2rem 1.25rem 1.25rem}
+.card-body h3{font-size:1.28rem;line-height:1.15}
+.card-body .desc{min-height:3.2em}
+.price{font-size:1.35rem}
+.add{background:#f4f6f0;font-weight:600;padding:.68rem 1rem}
+.add:hover{background:var(--verde);border-color:var(--verde)}
+.qty-picker{border-color:#dce2d8}
+.steps{max-width:1400px;margin:auto;padding-top:5rem;padding-bottom:5rem}
+.step{padding:1.3rem;border-top:1px solid #dce2d8}
+.step-num{font-size:2.4rem}
+.about{padding-top:5rem;padding-bottom:5rem}
+.about-side{border-radius:4px}
+.galeria{gap:8px;background:var(--crema)}
+.galeria figure{height:clamp(220px,28vw,380px)}
+.mapa-info{padding:clamp(2.5rem,6vw,5.5rem)}
+.mapa-card{background:linear-gradient(135deg,#e3eadc,#b9cbb5)}
+footer{padding-top:4rem}
+.drawer{box-shadow:-18px 0 55px rgba(0,0,0,.18)}
+.drawer-head h3{font-size:1.55rem}
+.drawer-foot{background:#f3f1e8}
+.whatsapp-float{box-shadow:0 8px 24px rgba(37,211,102,.28)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9ab99b;outline-offset:3px}
+@media(max-width:900px){
+ .cats{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .hero{min-height:0}
+ .hero-left{padding:4rem 7%}
+ .hero-right{min-height:340px;height:48vw}
+ .catalogo{padding:4.5rem 5%}
+}
+@media(max-width:640px){
+ .top{font-size:.53rem;letter-spacing:.09em}
+ header{padding:.72rem 3.5%;box-shadow:0 3px 14px rgba(23,59,43,.06)}
+ .brand-name{font-size:1.18rem}
+ .hero-left{padding:3rem 6%}
+ .hero h1{font-size:clamp(2.5rem,10vw,3.25rem);max-width:10ch;line-height:1}
+ .hero p{line-height:1.7}
+ .hero-feat{gap:.65rem 1rem;margin-top:1.6rem}
+ .hero-feat span{font-size:.68rem}
+ .hero-right{height:66vw;min-height:230px;max-height:330px}
+ .cats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cat{padding:1.15rem .9rem}
+ .cat h3{font-size:1.02rem}
+ .cat p{font-size:.72rem}
+ .catalogo{padding:3.5rem 4%}
+ .cat-head{margin-bottom:1.2rem}
+ .cat-head h2{font-size:2rem}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+ .card{border-radius:12px}
+ .card-img{aspect-ratio:4/4.5}
+ .card-body{padding:.75rem}
+ .card-body h3{font-size:.98rem}
+ .card-body .desc{font-size:.72rem;line-height:1.42}
+ .price{font-size:1rem}
+ .add{min-height:38px;padding:.5rem .35rem;font-size:.7rem}
+ .filtro{font-size:.72rem;padding:.48rem .72rem}
+ .steps{padding:3rem 6%;gap:1rem}
+ .step{padding:1rem .2rem}
+ .about{padding:3.5rem 6%}
+ .galeria{gap:5px}
+ .galeria figure{height:210px}
+ .mapa-info{padding:3.5rem 6%}
+ .foot-top{gap:1.8rem}
+ .whatsapp-float{bottom:calc(1rem + env(safe-area-inset-bottom,0px))}
+}
+
+/* En pantallas muy angostas, una tarjeta por fila para conservar legibles
+   el selector de cantidad y el botón Agregar. No se alteran sus acciones. */
+@media(max-width:380px){
+  .grid{grid-template-columns:minmax(0,1fr);gap:1rem}
+  .card-img{aspect-ratio:16/10}
+  .buy-row{display:flex;flex-direction:row;align-items:center;gap:.65rem}
+  .qty-picker{align-self:auto;flex:0 0 auto}
+  .add{width:auto;min-width:0;flex:1;white-space:normal}
+}
+
+</style></head><body>
+
+<div class="top">VIVERO EN ESCOBAR · PLANTAS PARA CADA ESPACIO</div>
+<header>
+  <div class="brand"><div class="logo" aria-label="Isotipo botánico Lo de María"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="24" cy="24" r="21" stroke="#24543A" stroke-width="1.2" opacity=".45"/><path d="M24 38V22" stroke="#24543A" stroke-width="2" stroke-linecap="round"/><path d="M24 27C13 27 9 20 11 11c9-1 16 5 13 16Z" fill="#91B28A" stroke="#24543A" stroke-width="1.4"/><path d="M24 23C24 13 31 8 39 10c1 9-5 15-15 16Z" fill="#C7D8B7" stroke="#24543A" stroke-width="1.4"/><path d="M18 39h12" stroke="#24543A" stroke-width="1.8" stroke-linecap="round"/><path d="M17 17l7 10m10-12-10 11" stroke="#527A59" stroke-width="1.1" stroke-linecap="round"/></svg></div><div><span class="brand-name">Lo de María</span><span class="brand-sub">VIVERO · PLANTAS · ÁRBOLES</span></div></div>
+  <nav><a href="#catalogo">Catálogo</a><a href="#vivero">El vivero</a><a href="#como-comprar">Cómo comprar</a><a href="#mapa">Cómo llegar</a><a href="#contacto">Contacto</a></nav>
+  <button class="cart" onclick="openD()">Bolsa <span id="c">0</span></button>
+</header>
+
+<section class="hero">
+  <div class="hero-left">
+    <p class="eyebrow">Un vivero en Escobar</p>
+    <h1>Un jardín comienza<br>con una <em>elección</em>.</h1>
+    <p>Plantas, flores, árboles y todo lo que necesitás para llenar de vida tus espacios. Explorá el catálogo, elegí tus favoritos y consultanos para confirmar disponibilidad y coordinar tu compra.</p>
+    <button class="btn" onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">Explorar catálogo →</button>
+    <div class="hero-feat"><span>Variedad para cada espacio</span><span>Atención cercana</span><span>Consultá antes de visitar</span></div>
+  </div>
+  <div class="hero-right">
+    <img src="img/invernaculo.png" alt="Invernáculo Lo de María">
+    <div class="hero-tag"><small>ESCOBAR · BUENOS AIRES</small><strong>La naturaleza, cerca tuyo.</strong></div>
+  </div>
+</section>
+
+<section class="cats">
+  <div class="cat" onclick="go('interior')"><div class="cat-num">01</div><h3>Interior</h3><p>Verde para tu casa</p></div>
+  <div class="cat" onclick="go('exterior')"><div class="cat-num">02</div><h3>Exterior</h3><p>Color y vida al jardín</p></div>
+  <div class="cat" onclick="go('arboles')"><div class="cat-num">03</div><h3>Árboles</h3><p>Sombra para el futuro</p></div>
+  <div class="cat" onclick="go('semillas')"><div class="cat-num">04</div><h3>Semillas</h3><p>Todo empieza pequeño</p></div>
+  <div class="cat" onclick="go('macetas')"><div class="cat-num">05</div><h3>Macetas</h3><p>Lo que tu planta necesita</p></div>
+  <div class="cat" onclick="go('tierra')"><div class="cat-num">06</div><h3>Tierra y sustratos</h3><p>La base para que crezcan</p></div>
+</section>
+
+<section class="steps" id="como-comprar">
+  <div class="step"><div class="step-num">01</div><h3>Explorá</h3><p>Recorré las categorías y elegí las plantas, macetas o productos que te interesan.</p></div>
+  <div class="step"><div class="step-num">02</div><h3>Consultá</h3><p>Antes de confirmar, verificá precio, tamaño y disponibilidad. Así te damos la información actualizada.</p></div>
+  <div class="step"><div class="step-num">03</div><h3>Coordiná</h3><p>Confirmá la forma de pago, el día y el horario de retiro con el vivero.</p></div>
+</section>
+
+<section class="about" id="vivero"><div class="about-copy"><p class="eyebrow">Conocé Lo de María</p><h2>Un lugar para conectar con lo verde.</h2><p>En Lo de María reunimos opciones para acompañar cada rincón: desde una planta para interiores hasta árboles, flores, semillas y elementos para tu jardín.</p><p>Queremos que encuentres lo que buscás y que cada elección llegue al espacio donde pueda crecer. Si necesitás orientación, consultanos por disponibilidad y cuidados.</p><div class="about-note"><span>PLANTAS · FLORES · ÁRBOLES</span><span>TIERRA · SEMILLAS · MACETAS</span></div></div><div class="about-side"><div class="about-mark">“</div><h3>Un poquito más de naturaleza, todos los días.</h3><p>Lo de María · Vivero en Escobar, Buenos Aires.</p></div></section>
+
+<section class="galeria" aria-label="Galería de plantas"><figure><img src="img/invernaculo.png" alt="Imagen ilustrativa de un espacio de vivero"><figcaption>Un espacio para inspirarte</figcaption></figure><figure><img src="img/ficus.png" alt="Ficus de interior"><figcaption>Verde para tus ambientes</figcaption></figure><figure><img src="img/arboles.png" alt="Árboles y plantas de exterior"><figcaption>Vida para tu jardín</figcaption></figure></section>
+
+<section class="mapa" id="mapa">
+  <div class="mapa-info">
+    <p class="eyebrow">Dónde estamos</p>
+    <h2>Lo de María está en Escobar.</h2>
+    <p>Estamos en Escobar, provincia de Buenos Aires. Para evitar que vayas a una dirección incorrecta, confirmá ubicación, días y horarios de atención antes de acercarte.</p>
+    <p class="addr">📍 Escobar · Buenos Aires</p>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=vivero+Lo+de+Mar%C3%ADa+Escobar" target="_blank" rel="noopener">Buscar en Google Maps →</a>
+  </div>
+  <div class="mapa-embed mapa-card"><div><span>LO DE MARÍA</span><strong>Un vivero cerca de vos.</strong><p>Consultá la ubicación exacta antes de visitarnos.</p></div></div>
+</section>
+
+<section class="catalogo" id="catalogo">
+  <div class="cat-head">
+    <div><p class="eyebrow">Selección del vivero</p><h2>Encontrá tu próxima planta.</h2></div>
+    <p>Elegí desde casa y pasá a buscarlas. Si no ves lo que buscás, escribinos y te contamos qué hay.</p>
+  </div>
+  <div class="tools">
+    <input type="search" class="search" id="search" placeholder="Buscar plantas, árboles, semillas...">
+    <select class="sort" id="sort"><option value="feat">Destacados</option><option value="price-asc">Menor precio</option><option value="price-desc">Mayor precio</option><option value="name">Nombre A–Z</option></select>
+  </div>
+  <div class="filtros" id="filtros">
+    <button class="filtro act" data-c="todas">Todas</button>
+    <button class="filtro" data-c="interior">Interior</button>
+    <button class="filtro" data-c="exterior">Exterior</button>
+    <button class="filtro" data-c="arboles">Árboles</button>
+    <button class="filtro" data-c="semillas">Semillas</button>
+    <button class="filtro" data-c="macetas">Macetas</button>
+    <button class="filtro" data-c="tierra">Tierra y sustratos</button>
+  </div>
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"><p class="loading">Cargando productos...</p></div>
+</section>
+
+<footer id="contacto">
+  <div class="foot-top">
+    <div><h4>Lo de María</h4><p>Vivero familiar en Escobar. Cada planta cuenta una historia.</p></div>
+    <div><h4>Contacto y visitas</h4><p>Para consultar disponibilidad, ubicación exacta y horarios, coordiná previamente con Lo de María.</p></div>
+    <div><h4>Redes</h4><p>Próximamente compartiremos nuestros canales oficiales.</p></div>
+  </div>
+  <div class="foot-bot"><span>© 2026 Lo de María</span><span>Hecho con 🌿 en Escobar</span></div>
+</footer>
+
+
+
+<div class="overlay" id="ov" onclick="closeD()"></div>
+<aside class="drawer" id="dr">
+  <div class="drawer-head"><h3>Tu bolsa</h3><button class="close" onclick="closeD()">✕</button></div>
+  <div class="drawer-items" id="items"><p class="empty">Tu bolsa está vacía 🌿</p></div>
+  <div class="drawer-foot">
+    <div class="total"><span>Total</span><strong id="t">$ 0</strong></div>
+    <p class="pay">Te confirmamos precio y stock por WhatsApp. Después pagás por transferencia y coordinamos el retiro.</p>
+    <button class="btn" id="pagar" onclick="pagar()">Pedir por WhatsApp →</button>
+  </div>
+</aside>
+
+<script>
+let P=[];
+const CL={interior:"INTERIOR",exterior:"EXTERIOR",arboles:"ÁRBOLES",semillas:"SEMILLAS",macetas:"MACETAS",tierra:"TIERRA Y SUSTRATOS"};
+const m=n=>"$ "+n.toLocaleString("es-AR");
+let ac="todas";
+
+async function cargarProductos(){
+  try{
+    // GitHub entrega el listado paginado; pedir todas las páginas evita que
+    // las categorías con IDs altos (semillas, macetas y sustratos) desaparezcan.
+    const base='https://api.github.com/repos/proyectosdiversos/lo-de-maria/contents/data/productos';
+    // La API de Contents ya devuelve los 156 elementos de esta carpeta en una
+    // sola respuesta. Paginarla aquí repetía los mismos archivos diez veces.
+    const resp=await fetch(base+'?per_page=1000',{cache:'no-store'});
+    if(!resp.ok)throw new Error('GitHub respondió '+resp.status);
+    const files=await resp.json();
+    if(!Array.isArray(files))throw new Error('Respuesta inesperada de GitHub');
+    const ymlFiles=files.filter(f=>/\.ya?ml$/i.test(f.name));
+    const productos=[];
+    const fallidas=[];
+    // Leer el inventario completo sin duplicar páginas. Reintentar fichas que fallen
+    // y no ocultar productos por un error transitorio de red.
+    for(let i=0;i<ymlFiles.length;i+=15){
+      const batch=await Promise.allSettled(ymlFiles.slice(i,i+15).map(async file=>{
+        const urls=[file.download_url,'https://raw.githubusercontent.com/proyectosdiversos/lo-de-maria/main/data/productos/'+encodeURIComponent(file.name)];
+        let lastError=null;
+        for(const url of urls){
+          for(let intento=0;intento<2;intento++){
+            try{
+              const contentResp=await fetch(url,{cache:'no-store'});
+              if(!contentResp.ok)throw new Error('HTTP '+contentResp.status);
+              const ficha=parseYAML(await contentResp.text());
+              if(!ficha||!ficha.id||!ficha.nombre)throw new Error('Ficha sin ID o nombre');
+              ficha.archivo=file.name;
+              return ficha;
+            }catch(e){lastError=e;}
+          }
+        }
+        throw new Error(file.name+': '+(lastError?.message||'no se pudo leer'));
+      }));
+      for(let j=0;j<batch.length;j++){
+        if(batch[j].status==='fulfilled')productos.push(batch[j].value);
+        else fallidas.push(ymlFiles[i+j].name+': '+(batch[j].reason?.message||'Ficha no disponible'));
+      }
+    }
+    // Una ficha fallida no debe vaciar toda la tienda: mostrar las demás y dejar constancia del problema.
+    
+    const unicos=new Map();
+    productos.forEach(p=>unicos.set(p.id,p));
+    if(!unicos.size)throw new Error('No se pudo cargar ninguna ficha del catálogo');
+    productos.forEach(p=>{p.categoria=String(p.categoria||"").trim().toLowerCase();});
+    // Precios orientativos de referencia (ARS); los precios cargados en cada ficha tienen prioridad.
+    const preciosOrientativos={
+      146:42000,147:38000,148:52000,149:36000,150:34000,151:42000,152:28000,153:45000,
+      154:65000,155:68000,156:58000,157:48000,158:62000,159:85000,160:72000,161:55000,
+      186:26000,187:32000,188:22000,189:18000,190:26000,191:24000,192:24000,193:24000,
+      194:24000,195:20000,196:32000,197:28000,198:26000,199:28000,200:42000,201:35000,
+      202:16000,203:18000,204:14000,205:16000,206:22000,207:18000,208:26000,209:22000,
+      210:52000,211:48000,212:95000,213:18000,214:58000,215:52000,216:48000,217:52000,
+      218:55000,219:62000,220:45000,221:8500,222:9500,223:12000,224:11000,225:10000,
+      226:9000,227:4500,228:4000,229:3500,230:3500,231:3500,232:3500,233:4000,
+      234:4000,235:4500,236:4500,237:4000,238:4500,239:12000,240:3500,241:4500,
+      242:8500,243:14000,244:28000,245:22000,246:12000,247:18000,248:32000,249:9000,
+      250:7500,251:5500,252:12000,253:9000,254:11000,255:8500,256:12000
+    };
+    P=[...unicos.values()].map(p=>({...p,precio:p.precio||preciosOrientativos[p.id]||0}));
+    R();
+    if(fallidas.length){document.getElementById('count').textContent=P.length+' productos cargados · '+fallidas.length+' fichas pendientes de recuperar';console.error('Fichas pendientes:',fallidas);}
+  }catch(e){
+    console.error('Error cargando productos:',e);
+    document.getElementById('grid').innerHTML='<p class="loading">Error al cargar productos. Recargá la página.</p>';
+  }
+}
+
+function parseYAML(text){
+  const obj={};
+  const lines=text.replace(/\r/g,"").split("\n");
+  let key=null,value="",multiline=false;
+  const clean=v=>{v=String(v??"").trim();if((v.startsWith(String.fromCharCode(34))&&v.endsWith(String.fromCharCode(34)))||(v.startsWith(String.fromCharCode(39))&&v.endsWith(String.fromCharCode(39))))v=v.slice(1,-1);return v;};
+  const save=()=>{if(key!==null)obj[key]=multiline?value.replace(/^\n/,""):clean(value);};
+  for(const line of lines){
+    if(multiline && (/^\s/.test(line)||line.trim()==="")){value+="\n"+line.replace(/^\s{2}/,"");continue;}
+    const match=line.match(/^([A-Za-z_][A-Za-z0-9_-]*):\s*(.*)$/);
+    if(match){save();key=match[1];value=match[2];multiline=value==="|";if(multiline)value="";}
+  }
+  save();
+  if(obj.id!==undefined)obj.id=parseInt(obj.id,10);
+  if(obj.precio!==undefined)obj.precio=obj.precio===""?0:(parseInt(obj.precio,10)||0);
+  if(obj.destacado!==undefined)obj.destacado=String(obj.destacado).toLowerCase()==="true";
+  if(obj.categoria!==undefined)obj.categoria=String(obj.categoria).trim().toLowerCase();
+  return obj;
+}
+function R(){
+  const q=document.getElementById("search").value.toLowerCase();
+  let it=P.filter(p=>(ac==="todas"||p.categoria===ac)&&(p.nombre+" "+(p.nombre_cientifico||"")+" "+(p.descripcion||"")).toLowerCase().includes(q));
+  const so={feat:(a,b)=>((b.destacado?1:0)-(a.destacado?1:0)),"price-asc":(a,b)=>a.precio-b.precio,"price-desc":(a,b)=>b.precio-a.precio,name:(a,b)=>a.nombre.localeCompare(b.nombre)};
+  it.sort(so[document.getElementById("sort").value]);
+  document.getElementById("count").textContent=it.length+" producto"+(it.length!==1?"s":"");
+  document.getElementById("grid").innerHTML=it.map(p=>`<div class="card"><div class="card-img"><span class="card-tag">${CL[p.categoria]||p.categoria.toUpperCase()}</span>${p.destacado?'<span class="card-destacado">DESTACADO</span>':''}${p.foto?`<img src="${p.foto}" alt="${p.nombre}" loading="lazy" onerror="resolverFotoAlternativa(${p.id})">`:`<div class="no-photo" id="foto-p-${p.id}" aria-label="Buscando fotografía">🌿</div>`}</div><div class="card-body"><h3>${p.nombre}</h3><div class="sci">${p.nombre_cientifico||""}</div><p class="desc">${p.descripcion||''}</p><div class="card-foot"><span class="price">${p.precio?m(p.precio):"Consultar precio"}</span></div><div class="buy-row"><div class="qty-picker" aria-label="Cantidad"><button type="button" onclick="changeCardQty(${p.id},-1)" aria-label="Restar">−</button><span id="cq-${p.id}">1</span><button type="button" onclick="changeCardQty(${p.id},1)" aria-label="Sumar">+</button></div><button class="add" onclick="add(${p.id})">${p.precio?`Agregar · ${m(p.precio)}`:"Consultar y agregar"}</button></div></div></div>`).join("");
+
+  it.filter(p=>!p.foto).forEach(p=>resolverFotoAlternativa(p.id));
+}
+// Recuperación de fotografías por especie mediante Wikimedia Commons.
+// Se conserva cualquier foto cargada en la ficha y solo se busca otra si falta o falla.
+const fotosPendientes={};
+const colaFotos=[];
+let fotosActivas=0;
+const MAX_FOTOS_SIMULTANEAS=4;
+
+function resolverFotoAlternativa(id){
+  const p=P.find(x=>x.id===id);if(!p)return;
+  const target=document.getElementById("foto-p-"+id)||Array.from(document.querySelectorAll(".card-img img")).find(x=>x.alt===p.nombre);
+  if(!target||target.dataset.resolviendo==="1"||target.dataset.resuelto==="1")return;
+  target.dataset.resolviendo="1";
+  colaFotos.push({id});
+  procesarColaFotos();
+}
+
+function procesarColaFotos(){
+  while(fotosActivas<MAX_FOTOS_SIMULTANEAS&&colaFotos.length){
+    const job=colaFotos.shift();
+    fotosActivas++;
+    (async()=>{
+      const p=P.find(x=>x.id===job.id);
+      try{
+        if(!p)return;
+        if(!fotosPendientes[job.id]){
+          const extra=p.categoria==="semillas"?" seeds":p.categoria==="macetas"?" flower pot":p.categoria==="tierra"?" soil compost potting mix":" plant";
+          const term=(p.nombre_cientifico||p.nombre)+extra;
+          fotosPendientes[job.id]=(async()=>{
+            const url="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch="+encodeURIComponent("filetype:bitmap "+term)+"&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url&iiurlwidth=900&format=json&origin=*";
+            const res=await fetch(url);
+            if(!res.ok)throw new Error("Commons respondió "+res.status);
+            const data=await res.json();
+            const pages=Object.values(data.query?.pages||{});
+            const page=pages.find(x=>x.imageinfo?.[0]?.thumburl||x.imageinfo?.[0]?.url);
+            return page?.imageinfo?.[0]?.thumburl||page?.imageinfo?.[0]?.url||null;
+          })().catch(()=>null);
+        }
+        const src=await fotosPendientes[job.id];
+        const current=document.getElementById("foto-p-"+job.id)||Array.from(document.querySelectorAll(".card-img img")).find(x=>x.alt===p.nombre);
+        if(!current)return;
+        if(src){
+          if(current.tagName==="IMG"){
+            current.onerror=null;
+            current.src=src;
+            current.dataset.resuelto="1";
+            current.dataset.resolviendo="0";
+          }else{
+            const img=document.createElement("img");
+            img.src=src;img.alt=p.nombre;img.loading="lazy";img.dataset.resuelto="1";
+            img.onerror=()=>{
+              const placeholder=document.createElement("div");
+              placeholder.className="no-photo";placeholder.textContent="🌿";
+              placeholder.setAttribute("aria-label","Fotografía no disponible");
+              img.replaceWith(placeholder);
+            };
+            current.replaceWith(img);
+          }
+        }else if(current.tagName==="IMG"){
+          const placeholder=document.createElement("div");
+          placeholder.className="no-photo";placeholder.textContent="🌿";
+          placeholder.setAttribute("aria-label","Fotografía no disponible");
+          current.replaceWith(placeholder);
+        }else{
+          current.dataset.resolviendo="0";
+          current.setAttribute("aria-label","Fotografía no disponible");
+        }
+      }finally{
+        fotosActivas--;
+        procesarColaFotos();
+      }
+    })();
+  }
+}
+function go(c){ac=c;document.querySelectorAll(".filtro").forEach(f=>f.classList.toggle("act",f.dataset.c===c));R();document.getElementById("catalogo").scrollIntoView({behavior:"smooth"});}
+document.getElementById("search").addEventListener("input",R);
+document.getElementById("sort").addEventListener("change",R);
+document.getElementById("filtros").addEventListener("click",e=>{const b=e.target.closest(".filtro");if(!b)return;ac=b.dataset.c;document.querySelectorAll(".filtro").forEach(f=>f.classList.toggle("act",f===b));R();});
+
+let cart=[];
+let cardQty={};
+try{cart=JSON.parse(localStorage.getItem("lm")||"[]");if(!Array.isArray(cart))cart=[];}catch(e){cart=[];}
+function changeCardQty(id,delta){cardQty[id]=Math.max(1,(cardQty[id]||1)+delta);const el=document.getElementById("cq-"+id);if(el)el.textContent=cardQty[id];}
+function add(id){const p=P.find(x=>x.id===id);if(!p)return;const amount=cardQty[id]||1;const l=cart.find(x=>x.id===id);l?l.q+=amount:cart.push({id:p.id,n:p.nombre,p:p.precio||0,q:amount});cardQty[id]=1;save();R();openD();}
+function save(){localStorage.setItem("lm",JSON.stringify(cart));draw();}
+function changeCartQty(id,delta){const l=cart.find(x=>x.id===id);if(!l)return;l.q+=delta;if(l.q<=0)cart=cart.filter(x=>x.id!==id);save();}
+function draw(){document.getElementById("c").textContent=cart.reduce((s,i)=>s+i.q,0);const total=cart.reduce((s,i)=>s+i.p*i.q,0);const pendientes=cart.some(i=>!i.p);document.getElementById("t").textContent=m(total)+(pendientes?" + a confirmar":"");document.getElementById("items").innerHTML=cart.length?cart.map(i=>'<div class="item"><div><div class="item-name">'+i.n+'</div><div class="item-sub">'+m(i.p)+' c/u · Subtotal '+m(i.p*i.q)+'</div></div><div class="item-actions"><button onclick="changeCartQty('+i.id+',-1)" aria-label="Restar una unidad">−</button><strong>'+i.q+'</strong><button onclick="changeCartQty('+i.id+',1)" aria-label="Sumar una unidad">+</button><button class="rm" onclick="rm('+i.id+')" aria-label="Quitar producto">✕</button></div></div>').join(""):'<p class="empty">Tu bolsa está vacía 🌿</p>';}
+function rm(id){cart=cart.filter(x=>x.id!==id);save();}
+function openD(){document.getElementById("dr").classList.add("open");document.getElementById("ov").classList.add("show");}
+function closeD(){document.getElementById("dr").classList.remove("open");document.getElementById("ov").classList.remove("show");}
+function pagar(){
+  if(!cart.length){alert('Tu bolsa está vacía.');return;}
+  const total=cart.reduce((t,i)=>t+i.p*i.q,0);
+  const lineas=cart.map(i=>'• '+i.q+' x '+i.n+(i.p?' ('+m(i.p)+' c/u)':' (precio a confirmar)'));
+  const texto='Hola, quiero hacer este pedido en Lo de María:\n'+lineas.join('\n')+'\nTotal orientativo: '+m(total)+(cart.some(i=>!i.p)?' + productos a confirmar':'')+'\n¿Me confirman precio, stock y el alias para transferir?';
+  location.href='https://wa.me/5491122551236?text='+encodeURIComponent(texto);
+}
+cargarProductos();
+draw();
+</script></body></html>
