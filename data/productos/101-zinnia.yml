@@ -1,8 +1,11 @@
 id: 101
-nombre: "Zinnia"
-nombre_cientifico: "Zinnia elegans"
-categoria: "exterior"
-descripcion: "Flor anual de verano, muy colorida y atractiva para mariposas. Ideal para canteros y macetas con buen drenaje."
-cuidados: "Sol pleno; riego moderado sin encharcar."
-precio:
+nombre: Zinnia
+nombre_cientifico: Zinnia elegans
+categoria: exterior
+descripcion: >-
+  Flor anual de verano, muy colorida y atractiva para mariposas. Ideal para
+  canteros y macetas con buen drenaje.
+cuidados: Sol pleno; riego moderado sin encharcar.
+precio: 3000
 destacado: false
+foto: img/productos/descarga.webp
